@@ -279,6 +279,7 @@ footer{border-top:1px solid var(--bd);padding:36px 0 110px;color:var(--mut);font
     </ul>
     <a class="btn bp" id="comprar" href="#">Quero comprar agora →</a>
     <div class="seg"><span>🔒 Compra segura</span><span>⚡ Pix, cartão ou boleto</span><span>📧 Entrega em até 24 h</span></div>
+    <button class="btn bg" data-contato="Página de vendas — caixa de preço" style="width:100%;margin-top:12px;font-size:16px;padding:14px">📲 Prefiro que me chamem no WhatsApp</button>
     <button class="nao" id="naoAgora">Ainda não é para mim</button>
   </div>
 </div></section>
@@ -301,6 +302,7 @@ footer{border-top:1px solid var(--bd);padding:36px 0 110px;color:var(--mut);font
   <p class="mut rv" style="font-size:18px;margin-bottom:24px">Pague uma vez e use para sempre.</p>
   <a href="#oferta" class="btn bp">Quero o sistema por R$ 697 →</a>
   <p style="margin-top:18px"><a class="btn bg" id="waDuvida" href="#">✉️ Tirar dúvida por e-mail</a></p>
+  <p style="margin-top:10px"><button class="btn bg" data-contato="Página de vendas — final">📲 Quero que me chamem no WhatsApp</button></p>
 </div></section>
 
 <footer><div class="w">
@@ -318,9 +320,11 @@ footer{border-top:1px solid var(--bd);padding:36px 0 110px;color:var(--mut);font
   <h3>Antes de ir embora…</h3>
   <p>O que fez você não fechar agora? Leva 10 segundos e pode te ajudar a conseguir uma condição melhor.</p>
   <a class="btn bp" href="por-que.html">Responder rapidinho</a>
+  <button class="btn bg" data-contato="Página de vendas — saindo da página" style="width:100%">📲 Prefiro que me chamem no WhatsApp</button>
   <button class="btn bg" id="fecharSair" style="width:100%">Continuar vendo a página</button>
 </div></div>
 
+<script src="contato.js"></script>
 <script>
 /* ===== CONFIGURAÇÃO ===== */
 const CHECKOUT = 'https://pay.kiwify.com.br/kfKVjIf';            // link do checkout da Kiwify (ex.: https://pay.kiwify.com.br/XXXX)
@@ -362,6 +366,7 @@ function perguntar() {
   sessionStorage.setItem('wc_perguntou', '1'); mSair.classList.add('on'); return true;
 }
 document.getElementById('fecharSair').onclick = () => mSair.classList.remove('on');
+mSair.querySelector('[data-contato]').addEventListener('click', () => mSair.classList.remove('on'));
 document.getElementById('naoAgora').onclick = () => { location.href = 'por-que.html'; };
 // computador: mouse saindo pela parte de cima da janela
 document.addEventListener('mouseout', e => { if (!e.relatedTarget && e.clientY <= 0) perguntar(); });
