@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sistema para Oficina Mecânica — sem mensalidade | WC Solutions</title>
+<meta name="description" content="Orçamentos e OS no WhatsApp, histórico por placa, lembrete de revisão, estoque, caixa e relatórios. No celular e no computador. Pagamento único de R$ 697, sem mensalidade.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sistema para Oficina Mecânica — sem mensalidade">
+<meta property="og:description" content="Orçamento no WhatsApp em 1 minuto, histórico por placa, caixa e relatórios. Pague uma vez e use para sempre.">
+<meta property="og:image" content="https://wc-desenvolvimento.github.io/wc-solutions/oficina/img/og-oficina.jpg?v=1">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://wc-desenvolvimento.github.io/wc-solutions/oficina/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0b0d">
+<link rel="icon" href="img/wc-192.png">
+<style>
+:root{--r:#e10600;--r2:#c8102e;--bg:#0b0b0d;--bg2:#141418;--bd:#26262d;--tx:#f4f4f6;--mut:#a7a7b0;--ok:#22c55e;--wa:#25d366}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--tx);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.w{max-width:1120px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,11,13,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--bd)}
+.top .w{display:flex;align-items:center;gap:12px;height:60px}
+.top img{width:34px;height:34px;border-radius:8px}
+.top b{font-size:17px}
+.top .cta{margin-left:auto;padding:9px 16px;font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;padding:16px 26px;font-weight:800;font-size:17px;text-decoration:none;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px)}
+.bp{background:linear-gradient(90deg,#ff3b30,var(--r2));color:#fff;box-shadow:0 10px 30px rgba(225,6,0,.35)}
+.bw{background:var(--wa);color:#08260f}
+.bg{background:transparent;color:var(--tx);border:1px solid #3a3a44}
+section{padding:72px 0}
+h1{font-size:clamp(34px,5.4vw,58px);line-height:1.08;letter-spacing:-.02em;font-weight:900}
+h2{font-size:clamp(28px,4vw,42px);line-height:1.15;letter-spacing:-.015em;font-weight:900;margin-bottom:14px}
+h3{font-size:21px;line-height:1.25;margin-bottom:8px}
+.red{color:#ff4d42}
+.mut{color:var(--mut)}
+.tag{display:inline-block;background:rgba(225,6,0,.14);color:#ff7a72;border:1px solid rgba(225,6,0,.35);padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700;letter-spacing:.02em;margin-bottom:16px}
+.hero{padding:56px 0 64px;background:radial-gradient(900px 500px at 80% 20%,rgba(225,6,0,.28),transparent 60%)}
+.hero .w{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.hero p.l{font-size:19px;color:#d6d6dc;margin:18px 0 26px;max-width:560px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chips span{background:var(--bg2);border:1px solid var(--bd);padding:8px 12px;border-radius:10px;font-size:14px}
+.chips span::before{content:"✔ ";color:var(--ok);font-weight:900}
+.cel{position:relative;width:min(300px,78vw);margin:0 auto;border-radius:42px;background:#16161a;border:3px solid #3c3c45;padding:12px;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 8px rgba(255,255,255,.02)}
+.cel video,.cel img{display:block;width:100%;border-radius:30px;background:#fff;aspect-ratio:390/760;object-fit:cover}
+.cel::before{content:"";position:absolute;top:20px;left:50%;transform:translateX(-50%);width:80px;height:20px;border-radius:12px;background:#16161a;z-index:2}
+.preco-mini{margin-top:16px;font-size:15px;color:var(--mut)}
+.preco-mini b{color:#fff}
+.dor{background:var(--bg2);border-top:1px solid var(--bd);border-bottom:1px solid var(--bd)}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card{background:#111115;border:1px solid var(--bd);border-radius:18px;padding:22px}
+.dor .card b{display:block;font-size:18px;margin-bottom:4px}
+.dor .card .x{font-size:26px;margin-bottom:8px}
+.mostra{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;padding:56px 0;border-bottom:1px solid var(--bd)}
+.mostra:last-child{border-bottom:0}
+.mostra.inv .txt{order:2}
+.mostra .n{font-weight:900;color:#ff4d42;font-size:14px;letter-spacing:.08em}
+.mostra p{color:#cfcfd6;font-size:17px;margin:10px 0 14px}
+.mostra ul{list-style:none;display:grid;gap:8px}
+.mostra li{padding-left:28px;position:relative;color:#e4e4ea}
+.mostra li::before{content:"✔";position:absolute;left:0;color:var(--ok);font-weight:900}
+.func{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.func .card{padding:18px}
+.func .i{font-size:28px}
+.func b{display:block;margin:6px 0 2px}
+.func small{color:var(--mut);font-size:14px}
+.comp{background:linear-gradient(180deg,var(--bg),#120708)}
+.tab{width:100%;border-collapse:separate;border-spacing:0;margin-top:24px;font-size:16px}
+.tab th,.tab td{padding:16px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}
+.tab th{font-size:14px;color:var(--mut);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.tab td:first-child{color:#cfcfd6}
+.tab .wc{background:rgba(225,6,0,.1);border-left:1px solid rgba(225,6,0,.4);border-right:1px solid rgba(225,6,0,.4)}
+.tab thead .wc{border-top:1px solid rgba(225,6,0,.4);border-radius:14px 14px 0 0;color:#fff}
+.tab tbody tr:last-child .wc{border-bottom:1px solid rgba(225,6,0,.4)}
+.tab .no{color:#ff7a72}.tab .yes{color:#4ade80;font-weight:700}
+.tabw{overflow-x:auto}
+.big{font-size:clamp(40px,6vw,64px);font-weight:900;letter-spacing:-.02em}
+.dif .card h3{display:flex;gap:10px;align-items:center}
+.passos{counter-reset:p;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.passos .card{position:relative;padding-top:56px}
+.passos .card::before{counter-increment:p;content:counter(p);position:absolute;top:16px;left:22px;width:30px;height:30px;border-radius:50%;background:var(--r);display:grid;place-items:center;font-weight:900}
+.oferta{background:radial-gradient(700px 400px at 50% 0,rgba(225,6,0,.3),transparent 70%)}
+.box{max-width:620px;margin:0 auto;background:#111115;border:2px solid var(--r);border-radius:26px;padding:34px 28px;text-align:center;box-shadow:0 20px 80px rgba(225,6,0,.25)}
+.box .de{color:var(--mut);font-size:17px}
+.box .de s{color:#ff7a72}
+.box .por{font-size:clamp(52px,9vw,76px);font-weight:900;line-height:1;margin:6px 0}
+.box .por small{font-size:24px;vertical-align:top;margin-right:4px}
+.box ul{list-style:none;text-align:left;display:grid;gap:9px;margin:22px auto;max-width:420px}
+.box li::before{content:"✔ ";color:var(--ok);font-weight:900}
+.box .btn{width:100%;font-size:20px;padding:20px}
+.seg{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin-top:16px;color:var(--mut);font-size:14px}
+.nao{display:inline-block;margin-top:18px;color:var(--mut);font-size:15px;text-decoration:underline;cursor:pointer;background:none;border:0}
+details{background:#111115;border:1px solid var(--bd);border-radius:14px;padding:18px 20px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:10px}
+summary::after{content:"+";color:#ff4d42;font-size:22px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:#cfcfd6;margin-top:10px}
+footer{border-top:1px solid var(--bd);padding:36px 0 110px;color:var(--mut);font-size:14px;text-align:center}
+.fwa{position:fixed;right:18px;bottom:18px;z-index:60;width:60px;height:60px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.4);text-decoration:none}
+.fwa svg{width:32px;height:32px;fill:#fff}
+.barra{position:fixed;left:0;right:0;bottom:0;z-index:55;background:rgba(17,17,21,.96);border-top:1px solid var(--bd);padding:10px 16px;display:none;align-items:center;gap:12px}
+.barra .btn{flex:1;padding:13px;font-size:16px}
+.barra small{color:var(--mut);line-height:1.2}
+.barra b{color:#fff;font-size:18px}
+.modal{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;padding:20px}
+.modal.on{display:flex}
+.modal .c{background:#141418;border:1px solid var(--bd);border-radius:22px;padding:28px 24px;max-width:430px;width:100%;text-align:center;animation:sb .25s ease-out}
+@keyframes sb{from{transform:translateY(20px);opacity:0}to{transform:none;opacity:1}}
+.modal h3{font-size:24px}
+.modal p{color:#cfcfd6;margin:8px 0 20px}
+.modal .btn{width:100%;margin-bottom:10px}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s}
+.rv.on{opacity:1;transform:none}
+.compm{display:none;gap:12px;margin-top:22px}
+.compm b{font-size:18px;display:block;margin-bottom:8px}
+.compm ul{list-style:none;display:grid;gap:7px}
+.compm li::before{content:"• ";color:var(--mut)}
+.compm .no{color:#ff8a82}.compm .yes{color:#86efac;font-weight:600}
+.compm .yes::before{content:"✔ ";color:var(--ok)}
+.wcm{border:2px solid var(--r);background:rgba(225,6,0,.08)}
+@media (max-width:860px){.tabw{display:none}.compm{display:grid}}
+@media (max-width:860px){
+  section{padding:56px 0}
+  .hero .w,.mostra{grid-template-columns:1fr;gap:28px}
+  .mostra.inv .txt{order:0}
+  .hero{text-align:left;padding-top:34px}
+  .g3,.g2,.passos{grid-template-columns:1fr}
+  .func{grid-template-columns:1fr 1fr}
+  .top .cta{display:none}
+  .barra.on{display:flex}
+  .fwa{bottom:84px}
+  .tab{font-size:14px}.tab th,.tab td{padding:12px 10px}
+}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="w">
+  <img src="img/wc-192.png" alt="WC Solutions"><b>WC Solutions</b>
+  <a href="#oferta" class="btn bp cta">Quero o sistema</a>
+</div></header>
+
+<section class="hero"><div class="w">
+  <div>
+    <span class="tag">🔧 SISTEMA PARA OFICINA MECÂNICA</span>
+    <h1>Sua oficina organizada no celular. <span class="red">Sem pagar mensalidade.</span></h1>
+    <p class="l">Faça orçamento e ordem de serviço em 1 minuto e mande pelo WhatsApp. Encontre o histórico de qualquer carro pela placa, avise o cliente da revisão e veja quanto entrou no caixa, tudo num sistema com o nome da sua oficina.</p>
+    <a href="#oferta" class="btn bp">Quero o sistema da minha oficina →</a>
+    <div class="preco-mini">Pagamento único de <b>R$ 697</b> · em até 12x no cartão</div>
+    <div class="chips"><span>Sem mensalidade</span><span>Funciona sem internet</span><span>Celular e computador</span><span>Suporte pelo WhatsApp</span></div>
+  </div>
+  <div class="cel"><video src="videos/orcamento.mp4" poster="videos/orcamento.jpg" autoplay muted loop playsinline preload="auto"></video></div>
+</div></section>
+
+<section class="dor"><div class="w">
+  <h2 class="rv">Ainda trabalha assim?</h2>
+  <p class="mut rv" style="font-size:18px;max-width:720px">Cada item abaixo é dinheiro saindo pelo ralo da oficina, todo mês.</p>
+  <div class="g3" style="margin-top:26px">
+    <div class="card rv"><div class="x">📒</div><b>Orçamento no caderno</b><span class="mut">Demora para fazer, o cliente não entende a letra e você esquece o que cobrou da última vez.</span></div>
+    <div class="card rv"><div class="x">🔍</div><b>"Já mexeram nesse carro aqui?"</b><span class="mut">Sem histórico, você não lembra o que foi trocado, quando foi e quanto custou.</span></div>
+    <div class="card rv"><div class="x">📉</div><b>Cliente que some</b><span class="mut">Ninguém avisa da revisão, e o cliente leva o carro para o concorrente.</span></div>
+    <div class="card rv"><div class="x">💸</div><b>Caixa no escuro</b><span class="mut">No fim do mês você não sabe quanto entrou, quanto saiu e quanto sobrou.</span></div>
+    <div class="card rv"><div class="x">📦</div><b>Peça que acaba sem aviso</b><span class="mut">Você só descobre que faltou a peça com o carro já aberto no elevador.</span></div>
+    <div class="card rv"><div class="x">🧾</div><b>Sistema caro e complicado</b><span class="mut">Mensalidade todo mês, tela confusa e, se parar de pagar, perde tudo.</span></div>
+  </div>
+</div></section>
+
+<section id="veja"><div class="w">
+  <div style="text-align:center;max-width:760px;margin:0 auto"><span class="tag">VEJA FUNCIONANDO DE VERDADE</span><h2 class="rv">Telas reais do sistema, gravadas no celular</h2><p class="mut rv" style="font-size:18px">Nada de imagem de banco: é exatamente o que você vai usar no dia a dia.</p></div>
+
+  <div class="mostra">
+    <div class="txt rv"><div class="n">01 · ORÇAMENTO E OS</div><h3 style="font-size:30px">Orçamento pronto no WhatsApp do cliente em 1 minuto</h3>
+      <p>Escolha o cliente, a placa e toque nas peças e serviços do seu catálogo. O preço já vem certo, o total é calculado e o orçamento sai formatado no WhatsApp ou em PDF com a sua logo.</p>
+      <ul><li>Catálogo de peças e serviços com preço</li><li>Situação: orçamento, aprovado, em execução, pronto, entregue</li><li>Cliente responde "APROVADO" direto no WhatsApp</li><li>Aviso de "carro pronto" com um toque</li></ul></div>
+    <div class="cel rv"><video data-src="videos/orcamento.mp4" poster="videos/orcamento.jpg" muted loop playsinline></video></div>
+  </div>
+
+  <div class="mostra inv">
+    <div class="txt rv"><div class="n">02 · HISTÓRICO POR PLACA</div><h3 style="font-size:30px">Digitou a placa, apareceu tudo o que já foi feito no carro</h3>
+      <p>Cada veículo guarda o histórico de serviços, peças trocadas, quilometragem e valores. Passa confiança para o cliente e evita erro na hora de orçar.</p>
+      <ul><li>Busca por placa, modelo ou dono</li><li>Último km registrado</li><li>Nova OS a partir do próprio veículo</li></ul></div>
+    <div class="cel rv"><video data-src="videos/placa.mp4" poster="videos/placa.jpg" muted loop playsinline></video></div>
+  </div>
+
+  <div class="mostra">
+    <div class="txt rv"><div class="n">03 · CLIENTE VOLTANDO SOZINHO</div><h3 style="font-size:30px">Lembrete de revisão e parabéns no aniversário, pelo WhatsApp</h3>
+      <p>O sistema mostra quem está com a revisão chegando e quem faz aniversário hoje. Um toque e a mensagem pronta já sai com o nome do cliente e do carro.</p>
+      <ul><li>Revisões vencidas e dos próximos 30 dias</li><li>Aniversariantes do dia e da semana</li><li>Mensagens editáveis com o jeito da sua oficina</li></ul></div>
+    <div class="cel rv"><video data-src="videos/revisao.mp4" poster="videos/revisao.jpg" muted loop playsinline></video></div>
+  </div>
+
+  <div class="mostra inv">
+    <div class="txt rv"><div class="n">04 · CAIXA E RELATÓRIOS</div><h3 style="font-size:30px">Saiba quanto a oficina fatura de verdade</h3>
+      <p>Toda OS recebida entra no caixa automaticamente. No relatório você vê entradas, saídas, resultado do mês, ticket médio, quanto veio de peças e de mão de obra e o que mais deu lucro.</p>
+      <ul><li>Caixa do dia, da semana e do mês</li><li>Entradas por forma de pagamento (Pix, cartão, dinheiro)</li><li>Exporta para Excel e imprime</li></ul></div>
+    <div class="cel rv"><video data-src="videos/caixa.mp4" poster="videos/caixa.jpg" muted loop playsinline></video></div>
+  </div>
+</div></section>
+
+<section class="dor"><div class="w">
+  <h2 class="rv" style="text-align:center">Tudo o que você recebe</h2>
+  <div class="func" style="margin-top:28px">
+    <div class="card rv"><div class="i">🧾</div><b>Orçamentos e OS</b><small>Com número, situação e garantia</small></div>
+    <div class="card rv"><div class="i">💬</div><b>WhatsApp e PDF</b><small>Envio em um toque</small></div>
+    <div class="card rv"><div class="i">🚗</div><b>Veículos por placa</b><small>Histórico completo</small></div>
+    <div class="card rv"><div class="i">🔔</div><b>Lembrete de revisão</b><small>Por data ou km</small></div>
+    <div class="card rv"><div class="i">📦</div><b>Peças e estoque</b><small>Aviso de estoque baixo</small></div>
+    <div class="card rv"><div class="i">👥</div><b>Clientes</b><small>Telefone, carros e gastos</small></div>
+    <div class="card rv"><div class="i">🎂</div><b>Aniversariantes</b><small>Mensagem pronta</small></div>
+    <div class="card rv"><div class="i">💰</div><b>Caixa</b><small>Entradas e saídas</small></div>
+    <div class="card rv"><div class="i">📊</div><b>Relatórios</b><small>Lucro, ticket médio, Excel</small></div>
+    <div class="card rv"><div class="i">🔐</div><b>Login e PIN</b><small>Caixa protegido</small></div>
+    <div class="card rv"><div class="i">💾</div><b>Backup</b><small>Seus dados sempre com você</small></div>
+    <div class="card rv"><div class="i">🏷️</div><b>Com a sua marca</b><small>Nome e logo da oficina</small></div>
+  </div>
+</div></section>
+
+<section class="comp"><div class="w">
+  <div style="max-width:780px"><span class="tag">FAÇA AS CONTAS</span>
+  <h2 class="rv">Um sistema assim feito sob medida passa de <span class="red">R$ 4.000</span>.</h2>
+  <p class="mut rv" style="font-size:18px">E os sistemas por assinatura cobram todo mês, para sempre. Nós fizemos diferente: um sistema completo, pronto para a sua oficina, que você paga uma vez só.</p></div>
+  <div class="tabw rv"><table class="tab">
+    <thead><tr><th></th><th>Sistema sob medida</th><th>Sistema por assinatura</th><th class="wc">WC Solutions</th></tr></thead>
+    <tbody>
+      <tr><td>Quanto custa</td><td class="no">Mais de R$ 4.000</td><td class="no">Mensalidade todo mês<br><small class="mut">ex.: R$ 100/mês = R$ 3.600 em 3 anos</small></td><td class="wc yes">R$ 697 uma vez só</td></tr>
+      <tr><td>Quando fica pronto</td><td class="no">Semanas ou meses</td><td>Na hora</td><td class="wc yes">No mesmo dia</td></tr>
+      <tr><td>Se parar de pagar</td><td>—</td><td class="no">Perde o acesso</td><td class="wc yes">Continua seu</td></tr>
+      <tr><td>Precisa de internet</td><td>Depende</td><td class="no">Sim</td><td class="wc yes">Não</td></tr>
+      <tr><td>Nome e logo da oficina</td><td>Sim</td><td class="no">Geralmente não</td><td class="wc yes">Sim</td></tr>
+      <tr><td>Suporte</td><td>Depende</td><td>Chamado e espera</td><td class="wc yes">WhatsApp com gente de verdade</td></tr>
+    </tbody>
+  </table></div>
+  <div class="compm">
+    <div class="card"><b>🧑‍💻 Sistema sob medida</b><ul><li class="no">Mais de R$ 4.000</li><li class="no">Semanas ou meses para ficar pronto</li><li>Pode depender de internet</li></ul></div>
+    <div class="card"><b>📆 Sistema por assinatura</b><ul><li class="no">Mensalidade todo mês (ex.: R$ 100/mês = R$ 3.600 em 3 anos)</li><li class="no">Parou de pagar, perdeu o acesso</li><li class="no">Precisa de internet</li><li>Geralmente sem a sua marca</li></ul></div>
+    <div class="card wcm"><b>✅ WC Solutions</b><ul><li class="yes">R$ 697 uma vez só</li><li class="yes">Pronto no mesmo dia</li><li class="yes">É seu para sempre</li><li class="yes">Funciona sem internet</li><li class="yes">Com o nome e a logo da oficina</li><li class="yes">Suporte no WhatsApp com gente de verdade</li></ul></div>
+  </div>
+</div></section>
+
+<section class="dif"><div class="w">
+  <h2 class="rv">Preço justo, <span class="red">qualidade de sistema caro</span></h2>
+  <p class="mut rv" style="font-size:18px;max-width:760px;margin-bottom:26px">Somos uma empresa pequena e enxuta, sem vendedor comissionado nem escritório caro. Por isso conseguimos entregar um sistema completo por uma fração do preço.</p>
+  <div class="g2">
+    <div class="card rv"><h3>⚡ Rápido de verdade</h3><p class="mut">Abre na hora, mesmo sem internet. Feito para ser usado no meio do serviço, com a mão suja de graxa.</p></div>
+    <div class="card rv"><h3>🔒 Os dados são seus</h3><p class="mut">Ficam no seu aparelho, e você faz backup quando quiser. Ninguém tranca seus dados para te obrigar a pagar.</p></div>
+    <div class="card rv"><h3>🏷️ Com a cara da sua oficina</h3><p class="mut">O sistema vai com o nome, a logo e o WhatsApp da oficina nos orçamentos e nas mensagens.</p></div>
+    <div class="card rv"><h3>🤝 Suporte de pessoa para pessoa</h3><p class="mut">Dúvida? Chama no WhatsApp e quem responde é quem conhece o sistema, sem robô e sem fila.</p></div>
+    <div class="card rv"><h3>🛠️ Pode crescer com você</h3><p class="mut">Precisa de algo a mais? Fazemos personalizações por R$ 100 cada, sem precisar trocar de sistema.</p></div>
+    <div class="card rv"><h3>📱 Celular, tablet e computador</h3><p class="mut">Instala como aplicativo no Android, no iPhone e no computador, direto pelo navegador.</p></div>
+  </div>
+</div></section>
+
+<section class="dor"><div class="w">
+  <h2 class="rv" style="text-align:center">Como funciona depois que você compra</h2>
+  <div class="passos" style="margin-top:28px">
+    <div class="card rv"><h3>Pague com segurança</h3><p class="mut">Pix, cartão em até 12x ou boleto, pelo checkout seguro da Kiwify.</p></div>
+    <div class="card rv"><h3>Receba no e-mail</h3><p class="mut">Logo após a confirmação, chega o link do seu sistema com o passo a passo.</p></div>
+    <div class="card rv"><h3>Instale em 1 minuto</h3><p class="mut">Toque em "Instalar" e o sistema vira um aplicativo no celular ou no computador.</p></div>
+    <div class="card rv"><h3>Comece a usar</h3><p class="mut">Cadastre suas peças e serviços e faça o primeiro orçamento. Qualquer dúvida, chame no WhatsApp.</p></div>
+  </div>
+</div></section>
+
+<section class="oferta" id="oferta"><div class="w">
+  <div class="box rv" id="caixaPreco">
+    <span class="tag">OFERTA DE LANÇAMENTO</span>
+    <div class="de">Feito sob medida: <s>mais de R$ 4.000</s></div>
+    <div class="por"><small>R$</small>697</div>
+    <div class="mut">pagamento único · ou em até 12x no cartão</div>
+    <ul>
+      <li>Sistema completo para oficina mecânica</li>
+      <li>Com o nome e a logo da sua oficina</li>
+      <li>Celular, tablet e computador</li>
+      <li>Funciona sem internet</li>
+      <li>Sem mensalidade, nunca</li>
+      <li>Suporte pelo WhatsApp</li>
+    </ul>
+    <a class="btn bp" id="comprar" href="#">Quero comprar agora →</a>
+    <div class="seg"><span>🔒 Compra segura</span><span>⚡ Pix, cartão ou boleto</span><span>📧 Acesso por e-mail</span></div>
+    <button class="nao" id="naoAgora">Ainda não é para mim</button>
+  </div>
+</div></section>
+
+<section><div class="w" style="max-width:820px">
+  <h2 class="rv" style="text-align:center;margin-bottom:26px">Perguntas frequentes</h2>
+  <details><summary>Tem mensalidade?</summary><p>Não. Você paga R$ 697 uma vez e o sistema é seu. Só paga de novo se quiser alguma personalização (R$ 100 cada).</p></details>
+  <details><summary>Precisa de internet para usar?</summary><p>Só para instalar e para enviar mensagens pelo WhatsApp. Orçamentos, OS, caixa e relatórios funcionam sem internet.</p></details>
+  <details><summary>Funciona no meu celular?</summary><p>Funciona em Android, iPhone, tablet e computador (Windows ou Mac), pelo navegador. Ele instala como aplicativo, com ícone na tela.</p></details>
+  <details><summary>Onde ficam os meus dados?</summary><p>No seu aparelho. Nenhum dado da oficina vai para servidor de terceiros. O próprio sistema lembra você de fazer backup, e dá para levar os dados para outro aparelho quando quiser.</p></details>
+  <details><summary>Como eu recebo o sistema?</summary><p>Assim que o pagamento é confirmado, você recebe no e-mail o link do sistema e o passo a passo para instalar. No Pix e no cartão é quase na hora.</p></details>
+  <details><summary>É difícil de usar?</summary><p>Não. Foi feito para o dia a dia da oficina: botões grandes, poucos passos e o catálogo preenche os preços para você. Se travar em alguma coisa, chame no WhatsApp.</p></details>
+  <details><summary>Dá para colocar o nome e a logo da minha oficina?</summary><p>Sim. O nome, o telefone e a logo da oficina aparecem no sistema e nos orçamentos enviados ao cliente.</p></details>
+  <details><summary>E se eu precisar de alguma função a mais?</summary><p>Fale com a gente. Personalizações custam R$ 100 cada, sem mensalidade.</p></details>
+  <details><summary>Posso desistir da compra?</summary><p>Sim. Em compras pela internet você tem 7 dias para desistir e receber o dinheiro de volta, como manda o Código de Defesa do Consumidor.</p></details>
+</div></section>
+
+<section class="oferta" style="padding-top:30px"><div class="w" style="text-align:center">
+  <h2 class="rv">Sua oficina merece trabalhar organizada</h2>
+  <p class="mut rv" style="font-size:18px;margin-bottom:24px">Pague uma vez e use para sempre.</p>
+  <a href="#oferta" class="btn bp">Quero o sistema por R$ 697 →</a>
+  <p style="margin-top:18px"><a class="btn bw" id="waDuvida" href="#" target="_blank" rel="noopener">💬 Tirar dúvida no WhatsApp</a></p>
+</div></section>
+
+<footer><div class="w">
+  <img src="img/wc-192.png" alt="" width="44" height="44" style="border-radius:10px"><br>
+  <b style="color:#fff">WC Solutions</b> · Sistemas para o seu negócio<br>
+  Suporte: <a id="waRod" href="#" target="_blank" rel="noopener">(11) 96606-4058</a> · sistemas.wc01@gmail.com<br>
+  <small>© <span id="ano"></span> WC Solutions. Todos os direitos reservados.</small>
+</div></footer>
+
+<a class="fwa" id="waFlut" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.1c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.7 12.7-12.7S23 3 16 3zm0 23.2c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.2 1.2-4-.3-.4c-1.1-1.7-1.7-3.6-1.7-5.7C5.3 9.8 10.1 5.1 16 5.1s10.7 4.8 10.7 10.6S21.9 26.2 16 26.2zm5.9-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1c-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.3-.2-.3 0-.5.1-.7l.5-.6.3-.5c.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.4 1.4 3.6c.2.2 2.4 3.7 5.9 5.2 2.9 1.2 3.5 1 4.1.9.6-.1 1.9-.8 2.2-1.6.3-.8.3-1.4.2-1.6-.1-.1-.3-.2-.6-.4z"/></svg></a>
+
+<div class="barra" id="barra"><div><small>Pagamento único</small><br><b>R$ 697</b></div><a href="#oferta" class="btn bp">Quero o sistema</a></div>
+
+<div class="modal" id="mSair"><div class="c">
+  <div style="font-size:42px">🤔</div>
+  <h3>Antes de ir embora…</h3>
+  <p>O que fez você não fechar agora? Leva 10 segundos e pode te ajudar a conseguir uma condição melhor.</p>
+  <a class="btn bp" href="por-que.html">Responder rapidinho</a>
+  <button class="btn bg" id="fecharSair" style="width:100%">Continuar vendo a página</button>
+</div></div>
+
+<script>
+/* ===== CONFIGURAÇÃO ===== */
+const CHECKOUT = '';            // link do checkout da Kiwify (ex.: https://pay.kiwify.com.br/XXXX)
+const WHATS = '5511966064058';  // WhatsApp de suporte
+/* ======================== */
+const wa = t => 'https://wa.me/' + WHATS + '?text=' + encodeURIComponent(t);
+const qs = location.search;
+const linkCompra = () => CHECKOUT ? CHECKOUT + (CHECKOUT.includes('?') ? '&' : '?') + qs.replace(/^\?/, '') : wa('Olá! Quero comprar o Sistema para Oficina Mecânica de R$ 697.');
+document.getElementById('ano').textContent = new Date().getFullYear();
+['waFlut', 'waRod', 'waDuvida'].forEach(id => document.getElementById(id).href = wa('Olá! Vi a página do Sistema para Oficina e tenho uma dúvida.'));
+const btC = document.getElementById('comprar');
+btC.href = linkCompra(); if (!CHECKOUT) btC.target = '_blank';
+let comprou = false;
+btC.addEventListener('click', () => { comprou = true; sessionStorage.setItem('wc_clicou_comprar', '1'); });
+
+/* animação ao rolar + vídeos que só carregam quando aparecem */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), { threshold: .12 });
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+const iv = new IntersectionObserver(es => es.forEach(e => {
+  const v = e.target;
+  if (e.isIntersecting) { if (!v.src && v.dataset.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause();
+}), { threshold: .3 });
+document.querySelectorAll('video').forEach(v => iv.observe(v));
+
+/* barra fixa no celular depois do topo */
+const barra = document.getElementById('barra'), oferta = document.getElementById('oferta');
+let ofertaVisivel = false;
+new IntersectionObserver(es => { ofertaVisivel = es[0].isIntersecting; atBarra(); }).observe(oferta);
+function atBarra() { barra.classList.toggle('on', scrollY > 600 && !ofertaVisivel); }
+addEventListener('scroll', atBarra, { passive: true });
+
+/* quem viu o preço e não comprou → página "por que não fechou?" */
+let viuPreco = false, tViu = 0;
+new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !viuPreco) { viuPreco = true; tViu = Date.now(); sessionStorage.setItem('wc_viu_preco', '1'); } }), { threshold: .6 }).observe(document.getElementById('caixaPreco'));
+const mSair = document.getElementById('mSair');
+const jaPerguntou = () => sessionStorage.getItem('wc_perguntou') === '1';
+function perguntar() {
+  if (comprou || jaPerguntou() || !viuPreco) return false;
+  sessionStorage.setItem('wc_perguntou', '1'); mSair.classList.add('on'); return true;
+}
+document.getElementById('fecharSair').onclick = () => mSair.classList.remove('on');
+document.getElementById('naoAgora').onclick = () => { location.href = 'por-que.html'; };
+// computador: mouse saindo pela parte de cima da janela
+document.addEventListener('mouseout', e => { if (!e.relatedTarget && e.clientY <= 0) perguntar(); });
+// celular: botão "voltar" depois de ver o preço
+history.pushState({ wc: 1 }, '');
+addEventListener('popstate', () => {
+  if (!comprou && viuPreco && !jaPerguntou()) { sessionStorage.setItem('wc_perguntou', '1'); location.replace('por-que.html'); }
+  else history.back();
+});
+// ficou parado mais de 40 s depois de ver o preço, sem comprar
+setInterval(() => { if (viuPreco && !comprou && Date.now() - tViu > 40000 && !document.hidden) perguntar(); }, 5000);
+// voltou para a aba depois de sair para outro app (ex.: foi pensar)
+document.addEventListener('visibilitychange', () => { if (!document.hidden && viuPreco && !comprou && Date.now() - tViu > 8000) perguntar(); });
+</script>
+</body>
+</html>

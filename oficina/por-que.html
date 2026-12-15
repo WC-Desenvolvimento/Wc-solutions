@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Antes de você ir… | WC Solutions</title>
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Sistema para Oficina Mecânica — sem mensalidade">
+<meta property="og:image" content="https://wc-desenvolvimento.github.io/wc-solutions/oficina/img/og-oficina.jpg?v=1">
+<meta name="theme-color" content="#0b0b0d">
+<link rel="icon" href="img/wc-192.png">
+<style>
+:root{--r:#e10600;--r2:#c8102e;--bg:#0b0b0d;--bg2:#141418;--bd:#2a2a32;--tx:#f4f4f6;--mut:#a7a7b0;--ok:#22c55e;--wa:#25d366}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:radial-gradient(800px 420px at 50% -10%,rgba(225,6,0,.25),transparent 70%),var(--bg);color:var(--tx);min-height:100vh;line-height:1.5}
+.w{max-width:620px;margin:0 auto;padding:22px 18px 60px}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:26px}
+.top img{width:32px;height:32px;border-radius:8px}
+.top a{margin-left:auto;color:var(--mut);font-size:14px}
+.prog{height:6px;background:#1d1d23;border-radius:6px;overflow:hidden;margin-bottom:24px}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,#ff3b30,var(--r2));transition:width .35s}
+h1{font-size:28px;line-height:1.2;letter-spacing:-.01em;margin-bottom:8px}
+.sub{color:#cfcfd6;font-size:17px;margin-bottom:22px}
+.op{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--bg2);border:1px solid var(--bd);color:var(--tx);border-radius:16px;padding:16px;font-size:17px;font-weight:600;cursor:pointer;margin-bottom:10px;transition:border-color .15s,transform .15s}
+.op:hover{border-color:var(--r);transform:translateY(-1px)}
+.op .e{font-size:26px;width:34px;text-align:center;flex-shrink:0}
+.op small{display:block;color:var(--mut);font-weight:400;font-size:14px}
+.op::after{content:"›";margin-left:auto;color:#ff4d42;font-size:26px}
+.card{background:var(--bg2);border:1px solid var(--bd);border-radius:18px;padding:22px;margin-bottom:14px}
+.card p{color:#d8d8de;margin-bottom:10px}
+.card p:last-child{margin-bottom:0}
+.card ul{margin:6px 0 0 20px;color:#d8d8de}
+.card li{margin-bottom:6px}
+.destaque{border-color:rgba(225,6,0,.5);background:linear-gradient(180deg,rgba(225,6,0,.12),var(--bg2))}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:14px;padding:16px;font-weight:800;font-size:17px;text-decoration:none;cursor:pointer;margin-bottom:10px}
+.bp{background:linear-gradient(90deg,#ff3b30,var(--r2));color:#fff}
+.bw{background:var(--wa);color:#08260f}
+.bg{background:transparent;color:var(--tx);border:1px solid #3a3a44}
+textarea{width:100%;min-height:110px;background:#0f0f13;border:1px solid var(--bd);border-radius:14px;color:var(--tx);padding:14px;font:inherit;font-size:16px;margin-bottom:12px;resize:vertical}
+textarea:focus{outline:2px solid var(--r);border-color:transparent}
+.voltar{background:none;border:0;color:var(--mut);font-size:15px;cursor:pointer;margin-bottom:14px;padding:4px 0}
+.mut{color:var(--mut)}
+.tab{width:100%;border-collapse:collapse;font-size:15px;margin-top:6px}
+.tab td{padding:9px 6px;border-bottom:1px solid var(--bd)}
+.tab td:last-child{text-align:right;font-weight:700}
+.fade{animation:f .3s ease-out}
+@keyframes f{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="w">
+  <div class="top"><img src="img/wc-192.png" alt=""><b>WC Solutions</b><a href="./">← ver o sistema</a></div>
+  <div class="prog"><i id="prog" style="width:20%"></i></div>
+  <div id="app"></div>
+</div>
+<script>
+/* ===== CONFIGURAÇÃO ===== */
+const CHECKOUT = '';            // mesmo link do checkout da página principal
+const WHATS = '5511966064058';
+const DEMO = 'https://consultor-pro.github.io/oficina-mecanica/';
+/* ======================== */
+const wa = t => 'https://wa.me/' + WHATS + '?text=' + encodeURIComponent(t);
+const compra = () => CHECKOUT || wa('Olá! Quero comprar o Sistema para Oficina Mecânica de R$ 697.');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const app = document.getElementById('app'), prog = document.getElementById('prog');
+const pilha = [];
+const motivo = { principal: '', detalhe: '' };
+
+const B = {
+  comprar: (t = 'Agora sim, quero comprar →') => ({ t, cls: 'bp', href: compra(), alvo: !CHECKOUT }),
+  whats: (t, msg) => ({ t: '💬 ' + t, cls: 'bw', wa: msg }),
+  ir: (t, id, cls = 'bg') => ({ t, cls, ir: id }),
+};
+
+/* ===== TELAS ===== */
+const T = {
+  inicio: {
+    p: 20, h: 'O que fez você não fechar agora?',
+    sub: 'Seja sincero, é rapidinho. Conforme a sua resposta, a gente te mostra uma solução.',
+    ops: [
+      ['💸', 'O valor não cabe no meu bolso agora', 'Quero uma condição melhor', 'dinheiro'],
+      ['❓', 'Fiquei com dúvidas', 'Sobre como funciona, instalação, dados…', 'duvidas'],
+      ['👎', 'Não gostei de alguma coisa no sistema', 'Falta algo ou não me agradou', 'naoGostei'],
+      ['🔁', 'Já uso outro sistema, planilha ou caderno', 'Não sei se vale trocar', 'jaUso'],
+      ['🛡️', 'Tenho receio de comprar pela internet', 'Quero ter certeza de que é confiável', 'confianca'],
+      ['🤝', 'Preciso conversar com sócio ou família', 'Não decido sozinho', 'socio'],
+      ['⏳', 'Ainda não é o momento', 'Vou abrir ou mudar a oficina, etc.', 'momento'],
+      ['✍️', 'Outro motivo', 'Quero contar o que foi', 'outro']
+    ]
+  },
+
+  dinheiro: {
+    p: 70, motivo: 'Valor não cabe agora', h: 'A gente quer você usando o sistema 💪',
+    html: `<div class="card destaque"><p><b>Fale com a gente no WhatsApp</b> e conte quanto consegue investir agora. Temos uma <b>condição especial</b> para quem chegou até aqui.</p></div>
+      <div class="card"><p>Lembre que o valor já pode ser parcelado em <b>até 12x no cartão</b>. E faça as contas:</p>
+      <table class="tab"><tr><td>Sistema sob medida</td><td>+ R$ 4.000</td></tr><tr><td>Assinatura de R$ 100/mês em 3 anos</td><td>R$ 3.600</td></tr><tr><td>WC Solutions, uma vez só</td><td style="color:#4ade80">R$ 697</td></tr></table>
+      <p style="margin-top:12px">Um único cliente que volta pela lembrança de revisão já paga boa parte do sistema.</p></div>`,
+    bts: () => [B.whats('Quero a condição especial', 'Olá! Vi o Sistema para Oficina, mas o valor não coube agora. Vocês têm uma condição especial pra mim?'), B.comprar('Vou parcelar no cartão →')]
+  },
+
+  duvidas: {
+    p: 50, motivo: 'Dúvidas', h: 'Qual é a sua dúvida?', sub: 'Toque na que mais combina com você.',
+    ops: [
+      ['📶', 'Precisa de internet?', '', 'd_internet'],
+      ['💳', 'Tem mensalidade ou taxa escondida?', '', 'd_mensal'],
+      ['📱', 'Funciona no meu celular ou computador?', '', 'd_aparelho'],
+      ['🔒', 'Meus dados ficam seguros?', '', 'd_dados'],
+      ['📧', 'Como eu recebo e instalo?', '', 'd_instalar'],
+      ['🤯', 'É difícil de usar?', '', 'd_dificil'],
+      ['🏷️', 'Sai com o nome e a logo da minha oficina?', '', 'd_marca'],
+      ['💬', 'Minha dúvida é outra', '', 'd_outra']
+    ]
+  },
+  d_internet: { p: 85, detalhe: 'Precisa de internet?', h: 'Não precisa de internet para trabalhar', html: `<div class="card"><p>Orçamentos, OS, clientes, veículos, caixa e relatórios funcionam <b>sem internet</b>, mesmo no fundo da oficina sem sinal.</p><p>A internet só é usada para instalar e na hora de mandar a mensagem pelo WhatsApp.</p></div>` },
+  d_mensal: { p: 85, detalhe: 'Mensalidade?', h: 'Nenhuma mensalidade. Nunca.', html: `<div class="card"><p>Você paga <b>R$ 697 uma vez</b> e o sistema é seu.</p><p>Não tem taxa de instalação, de usuário ou de suporte. Só se você quiser alguma <b>personalização</b> (uma função nova feita para você), que custa R$ 100 cada, se e quando quiser.</p></div>` },
+  d_aparelho: { p: 85, detalhe: 'Funciona no meu aparelho?', h: 'Funciona em praticamente qualquer aparelho', html: `<div class="card"><ul><li>Celular <b>Android</b> e <b>iPhone</b></li><li><b>Tablet</b></li><li>Computador <b>Windows</b> ou <b>Mac</b></li></ul><p style="margin-top:10px">Ele abre pelo navegador e instala como aplicativo, com ícone na tela. Quer testar antes? Abra a demonstração no seu aparelho:</p></div>`, extra: () => [{ t: '🔧 Abrir a demonstração', cls: 'bg', href: DEMO, alvo: true }] },
+  d_dados: { p: 85, detalhe: 'Segurança dos dados', h: 'Seus dados ficam com você', html: `<div class="card"><p>As informações da oficina ficam <b>no seu aparelho</b>. Não vão para servidor de ninguém, e nem nós temos acesso a elas.</p><p>O sistema tem <b>login com senha</b>, <b>PIN</b> para proteger o caixa e os relatórios e <b>backup</b> em arquivo, que você guarda onde quiser e usa para passar tudo para outro aparelho.</p></div>` },
+  d_instalar: { p: 85, detalhe: 'Como recebe e instala', h: 'Você recebe no e-mail e instala em 1 minuto', html: `<div class="card"><ul><li>Pague por Pix, cartão ou boleto</li><li>Logo após a confirmação, chega no seu e-mail o <b>link do sistema</b> com o passo a passo</li><li>Toque em <b>"Instalar"</b> e pronto: o ícone aparece na tela</li></ul><p style="margin-top:10px">Se tiver qualquer dificuldade, a gente te ajuda pelo WhatsApp.</p></div>` },
+  d_dificil: { p: 85, detalhe: 'É difícil?', h: 'Foi feito para ser simples', html: `<div class="card"><p>Botões grandes, poucos passos e o <b>catálogo preenche os preços</b> sozinho. Um orçamento completo sai em cerca de <b>1 minuto</b>, como você viu no vídeo.</p><p>E você não fica sozinho: o suporte é pelo WhatsApp, com quem conhece o sistema.</p></div>`, extra: () => [{ t: '🔧 Testar a demonstração (usuário: teste · senha: 1234)', cls: 'bg', href: DEMO, alvo: true }] },
+  d_marca: { p: 85, detalhe: 'Nome e logo', h: 'Sim, com a cara da sua oficina', html: `<div class="card"><p>O <b>nome, o telefone e a logo</b> da sua oficina aparecem no sistema, nos orçamentos em PDF e nas mensagens que vão para o cliente.</p></div>` },
+  d_outra: { p: 85, detalhe: 'Outra dúvida', h: 'Qual é a sua dúvida?', campo: 'Escreva aqui a sua dúvida…', msgCampo: t => `Olá! Vi o Sistema para Oficina e tenho uma dúvida: ${t}` },
+
+  naoGostei: {
+    p: 50, motivo: 'Não gostou de algo', h: 'O que não te agradou?', sub: 'Sua resposta ajuda a gente a melhorar, e talvez a gente resolva para você.',
+    ops: [
+      ['🧩', 'Falta uma função que eu preciso', '', 'n_funcao'],
+      ['😵', 'Achei difícil ou confuso', '', 'n_dificil'],
+      ['🎨', 'Não gostei da aparência', '', 'n_visual'],
+      ['👀', 'Quero ver funcionando antes de comprar', '', 'n_ver'],
+      ['👥', 'Preciso que funcionários usem também', '', 'n_func'],
+      ['✍️', 'Outra coisa', '', 'n_outra']
+    ]
+  },
+  n_funcao: { p: 85, detalhe: 'Falta função', h: 'Qual função você precisa?', html: `<div class="card destaque"><p>A gente <b>personaliza o sistema para a sua oficina</b>: cada personalização custa R$ 100, sem mensalidade. Conte o que precisa que respondemos se dá para fazer e em quanto tempo.</p></div>`, campo: 'Ex.: emitir nota fiscal, controle de comissão do mecânico, agenda de horários…', msgCampo: t => `Olá! Gostei do Sistema para Oficina, mas preciso desta função: ${t}. Dá para fazer?` },
+  n_dificil: { p: 85, detalhe: 'Difícil/confuso', h: 'A gente te mostra ao vivo', html: `<div class="card"><p>Podemos fazer uma <b>apresentação rápida por chamada de vídeo</b>, de uns 15 minutos, mostrando como fazer o dia a dia da sua oficina no sistema.</p></div>`, campo: 'Conte o que achou difícil (opcional)…', msgCampo: t => `Olá! Achei o Sistema para Oficina um pouco difícil${t ? ': ' + t : ''}. Podemos marcar uma apresentação rápida?`, permiteVazio: true },
+  n_visual: { p: 85, detalhe: 'Aparência', h: 'O que você mudaria?', html: `<div class="card"><p>As cores seguem a <b>identidade da sua oficina</b>: dá para trocar a cor principal e colocar a sua logo. Conta pra gente o que não agradou.</p></div>`, campo: 'Ex.: queria letras maiores, outra cor, tela mais limpa…', msgCampo: t => `Olá! Vi o Sistema para Oficina e não gostei muito da aparência: ${t}` },
+  n_ver: { p: 85, detalhe: 'Quer ver antes', h: 'Teste agora, sem compromisso', html: `<div class="card"><p>Abra a <b>versão de demonstração</b> no seu celular e use à vontade.</p><p><b>Usuário:</b> teste · <b>Senha:</b> 1234</p><p class="mut">Ou peça uma apresentação por vídeo chamada.</p></div>`, extra: () => [{ t: '🔧 Abrir a demonstração', cls: 'bp', href: DEMO, alvo: true }], wa: ['Quero uma apresentação', 'Olá! Quero ver o Sistema para Oficina funcionando. Podemos marcar uma apresentação?'] },
+  n_func: { p: 85, detalhe: 'Vários usuários', h: 'Vamos ver o melhor jeito para a sua equipe', html: `<div class="card"><p>O sistema pode ser instalado em <b>mais de um aparelho</b>. Conte quantas pessoas vão usar e como trabalham, que a gente indica a melhor configuração ou uma personalização.</p></div>`, campo: 'Quantas pessoas vão usar e o que cada uma faz?', msgCampo: t => `Olá! Preciso que mais pessoas usem o Sistema para Oficina: ${t}` },
+  n_outra: { p: 85, detalhe: 'Outra coisa', h: 'Conta pra gente', campo: 'O que não te agradou?', msgCampo: t => `Olá! Vi o Sistema para Oficina e não gostei de uma coisa: ${t}` },
+
+  jaUso: {
+    p: 50, motivo: 'Já usa outra coisa', h: 'Hoje você usa o quê?',
+    ops: [
+      ['💳', 'Um sistema que pago por mês', '', 'j_mensal'],
+      ['📊', 'Planilha no computador', '', 'j_planilha'],
+      ['📒', 'Caderno ou bloco de papel', '', 'j_caderno']
+    ]
+  },
+  j_mensal: { p: 85, detalhe: 'Sistema por mensalidade', h: 'Quanto você já pagou de mensalidade?', html: `<div class="card"><p>Com R$ 100 por mês, em 1 ano são <b>R$ 1.200</b>, e em 3 anos <b>R$ 3.600</b>. E se parar de pagar, perde o acesso.</p><p>Com a WC você paga <b>R$ 697 uma vez</b>, o sistema é seu e funciona até sem internet.</p></div><div class="card destaque"><p>Na troca, a gente te ajuda a começar: <b>cadastro dos seus serviços e peças</b> com o sistema já pronto para usar.</p></div>` },
+  j_planilha: { p: 85, detalhe: 'Planilha', h: 'A planilha não manda orçamento no WhatsApp 😉', html: `<div class="card"><ul><li>Orçamento pronto no WhatsApp e em PDF</li><li>Histórico do carro pela placa em segundos</li><li>Lembrete de revisão e aniversário automático</li><li>Funciona no celular, no meio do serviço</li><li>E ainda <b>exporta para Excel</b> quando você quiser</li></ul></div>` },
+  j_caderno: { p: 85, detalhe: 'Caderno', h: 'Do caderno para o celular em 1 dia', html: `<div class="card"><p>Quem sai do caderno sente a diferença na primeira semana: orçamento mais rápido, cliente achando a oficina mais profissional e o caixa fechando certinho.</p><p>E é simples: se você manda mensagem no WhatsApp, consegue usar o sistema.</p></div>` },
+
+  confianca: {
+    p: 80, motivo: 'Receio de comprar online', h: 'Pode comprar tranquilo',
+    html: `<div class="card"><ul>
+      <li>🔒 O pagamento é processado pela <b>Kiwify</b>, plataforma de pagamentos usada por milhares de empresas no Brasil. Nós não vemos os dados do seu cartão.</li>
+      <li>↩️ Em compras pela internet você tem <b>7 dias para desistir</b> e receber o dinheiro de volta, como manda o Código de Defesa do Consumidor.</li>
+      <li>🤝 Por trás do sistema tem <b>gente de verdade</b>: chame no WhatsApp antes de comprar e tire todas as dúvidas.</li>
+      <li>🔧 E você pode <b>testar a demonstração</b> antes.</li></ul></div>`,
+    extra: () => [{ t: '🔧 Testar a demonstração', cls: 'bg', href: DEMO, alvo: true }],
+    wa: ['Falar com uma pessoa', 'Olá! Antes de comprar o Sistema para Oficina queria falar com vocês.']
+  },
+  socio: {
+    p: 80, motivo: 'Precisa falar com sócio/família', h: 'Mostre para quem decide com você',
+    html: `<div class="card"><p>Mande o link da página para seu sócio ou sua família ver os vídeos e o preço. Se preferir, a gente te manda um <b>resumo no WhatsApp</b> para encaminhar.</p></div>`,
+    extra: () => [{ t: '📤 Compartilhar a página', cls: 'bg', compartilhar: true }],
+    wa: ['Quero o resumo no WhatsApp', 'Olá! Gostei do Sistema para Oficina e quero mostrar para o meu sócio/família. Pode me mandar um resumo?']
+  },
+  momento: {
+    p: 80, motivo: 'Não é o momento', h: 'Sem problema, a gente te espera',
+    html: `<div class="card"><p>Se está abrindo, mudando ou reorganizando a oficina, esse é justamente o <b>melhor momento</b> para começar organizado, sem vícios de caderno.</p><p>Se preferir, deixe seu contato que te avisamos quando houver condição especial.</p></div>`,
+    wa: ['Me avise das condições especiais', 'Olá! Ainda não é o momento de comprar o Sistema para Oficina, mas quero ser avisado quando houver condição especial.']
+  },
+  outro: { p: 80, motivo: 'Outro motivo', h: 'Conta pra gente o que foi', campo: 'Escreva aqui…', msgCampo: t => `Olá! Vi o Sistema para Oficina e não fechei por este motivo: ${t}` }
+};
+
+function botoesPadrao(t) {
+  const l = [];
+  if (t.extra) l.push(...t.extra());
+  if (t.wa) l.push(B.whats(t.wa[0], t.wa[1]));
+  else if (!t.campo && !t.bts) l.push(B.whats('Ainda tenho dúvida, quero falar com alguém', `Olá! Vi o Sistema para Oficina. ${motivo.detalhe ? 'Sobre "' + motivo.detalhe + '": ' : ''}ainda tenho uma dúvida.`));
+  l.push(B.comprar());
+  return l;
+}
+
+function rotulo(msg) { return `${msg}\n\n[motivo: ${motivo.principal}${motivo.detalhe ? ' / ' + motivo.detalhe : ''}]`; }
+
+function montarBotao(b) {
+  const a = document.createElement(b.href || b.wa ? 'a' : 'button');
+  a.className = 'btn ' + b.cls; a.textContent = b.t;
+  if (b.wa) { a.href = wa(rotulo(b.wa)); a.target = '_blank'; a.rel = 'noopener'; }
+  else if (b.href) { a.href = b.href; if (b.alvo) { a.target = '_blank'; a.rel = 'noopener'; } }
+  else if (b.ir) a.onclick = () => abrir(b.ir);
+  else if (b.compartilhar) a.onclick = async () => {
+    const url = location.href.replace(/por-que\.html.*$/, '');
+    try { if (navigator.share) await navigator.share({ title: 'Sistema para Oficina Mecânica', text: 'Olha esse sistema para a oficina, sem mensalidade:', url }); else { await navigator.clipboard.writeText(url); a.textContent = '✔ Link copiado'; } } catch (e) {}
+  };
+  return a;
+}
+
+function abrir(id, voltando) {
+  const t = T[id]; if (!t) return;
+  if (!voltando && app.dataset.atual) pilha.push(app.dataset.atual);
+  app.dataset.atual = id;
+  if (t.motivo) { motivo.principal = t.motivo; motivo.detalhe = ''; }
+  if (t.detalhe) motivo.detalhe = t.detalhe;
+  prog.style.width = (t.p || 20) + '%';
+  app.innerHTML = '';
+  const box = document.createElement('div'); box.className = 'fade';
+  if (pilha.length) { const v = document.createElement('button'); v.className = 'voltar'; v.textContent = '← voltar'; v.onclick = () => abrir(pilha.pop(), true); box.appendChild(v); }
+  box.insertAdjacentHTML('beforeend', `<h1>${t.h}</h1>${t.sub ? `<p class="sub">${t.sub}</p>` : '<div style="height:14px"></div>'}`);
+  if (t.ops) t.ops.forEach(([e, tit, sub, dest]) => {
+    const b = document.createElement('button'); b.className = 'op';
+    b.innerHTML = `<span class="e">${e}</span><span>${esc(tit)}${sub ? `<small>${esc(sub)}</small>` : ''}</span>`;
+    b.onclick = () => { registrar(id, tit); abrir(dest); }; box.appendChild(b);
+  });
+  if (t.html) box.insertAdjacentHTML('beforeend', t.html);
+  if (t.campo) {
+    const ta = document.createElement('textarea'); ta.placeholder = t.campo; box.appendChild(ta);
+    const env = document.createElement('a'); env.className = 'btn bw'; env.textContent = '💬 Enviar pelo WhatsApp'; env.href = '#';
+    env.onclick = e => { const v = ta.value.trim(); if (!v && !t.permiteVazio) { e.preventDefault(); ta.focus(); ta.style.outline = '2px solid #e10600'; return; } env.href = wa(rotulo(t.msgCampo(v))); env.target = '_blank'; };
+    box.appendChild(env);
+  }
+  if (!t.ops) (t.bts ? t.bts() : botoesPadrao(t)).forEach(b => box.appendChild(montarBotao(b)));
+  if (t.ops && id !== 'inicio') box.appendChild(montarBotao(B.comprar('Não tenho mais dúvida, quero comprar →')));
+  app.appendChild(box);
+  scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* guarda as respostas neste aparelho (para estatística futura) */
+function registrar(tela, resp) {
+  try { const k = 'wc_motivos'; const l = JSON.parse(localStorage.getItem(k) || '[]'); l.push({ tela, resp, em: new Date().toISOString() }); localStorage.setItem(k, JSON.stringify(l.slice(-50))); } catch (e) {}
+}
+
+abrir('inicio');
+</script>
+</body>
+</html>
