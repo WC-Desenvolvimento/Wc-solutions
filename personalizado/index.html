@@ -146,7 +146,7 @@ footer{border-top:1px solid var(--bd);padding:36px 0 60px;color:var(--mut);font-
   <h2 class="rv" style="text-align:center">Como funciona</h2>
   <div class="passos">
     <div class="card rv"><h3>Responda 6 perguntas</h3><p class="mut">Leva 1 minuto e ajuda a gente a preparar a apresentação certa para você.</p></div>
-    <div class="card rv"><h3>Reunião de apresentação</h3><p class="mut">Online ou presencial. Mostramos sistemas funcionando e você escolhe o que quer no seu.</p></div>
+    <div class="card rv"><h3>Reunião de apresentação</h3><p class="mut">Online, por videochamada. Mostramos sistemas funcionando e você escolhe o que quer no seu.</p></div>
     <div class="card rv"><h3>Proposta sob medida</h3><p class="mut">Você recebe o orçamento com tudo o que foi combinado, sem letra miúda.</p></div>
     <div class="card rv"><h3>Entrega e suporte</h3><p class="mut">Instalamos no celular e no computador, com a sua marca, e ensinamos a usar.</p></div>
   </div>
@@ -192,6 +192,7 @@ footer{border-top:1px solid var(--bd);padding:36px 0 60px;color:var(--mut);font-
 
 <div class="vbg" id="mVid"><video id="vid" controls playsinline></video><button class="btn bg" id="vFechar">Fechar</button></div>
 
+<script src="../comum/envio.js"></script>
 <script>
 const EMAIL = 'sistemas.wc01@gmail.com';
 const ENDPOINT = 'https://formsubmit.co/ajax/' + EMAIL;
@@ -221,8 +222,7 @@ const PERG = [
   { k: 'Precisa controlar', h: 'O que você mais precisa controlar?', s: 'Pode marcar mais de uma.', multi: true, ops: [['👥', 'Clientes'], ['📅', 'Agenda e horários'], ['🧾', 'Orçamentos e pedidos'], ['💰', 'Caixa e financeiro'], ['📦', 'Estoque'], ['🧑‍🔧', 'Equipe e comissões'], ['🎯', 'Vendas e funil'], ['📊', 'Relatórios']] },
   { k: 'Hoje usa', h: 'Como você controla isso hoje?', ops: [['📒', 'Caderno ou papel'], ['📊', 'Planilha'], ['💳', 'Outro sistema que eu pago'], ['💬', 'WhatsApp / de cabeça']] },
   { k: 'Pessoas', h: 'Quantas pessoas vão usar o sistema?', ops: [['🙋', 'Só eu'], ['👥', '2 a 5'], ['🏢', '6 a 20'], ['🏭', 'Mais de 20']] },
-  { k: 'Quando', h: 'Quando você gostaria de começar?', ops: [['⚡', 'Agora / este mês'], ['📆', 'No próximo mês'], ['🔍', 'Só estou pesquisando']] },
-  { k: 'Reunião', h: 'Como prefere a reunião de apresentação?', ops: [['💻', 'Online (vídeo chamada)'], ['🤝', 'Presencial (Piraju e região)'], ['🤷', 'Tanto faz']] }
+  { k: 'Quando', h: 'Quando você gostaria de começar?', ops: [['⚡', 'Agora / este mês'], ['📆', 'No próximo mês'], ['🔍', 'Só estou pesquisando']] }
 ];
 const resp = {}; let at = 0;
 const passos = document.getElementById('passos'), prog = document.getElementById('prog');
@@ -242,7 +242,7 @@ function telaPergunta(i) {
 function avancar() { at++; if (at < PERG.length) telaPergunta(at); else telaContato(); }
 function telaContato() {
   prog.style.width = (PERG.length / (PERG.length + 1) * 100) + '%';
-  passos.innerHTML = `<form class="passo on f" id="fc" novalidate><h3>Última etapa: seu contato</h3><p class="s">A gente te chama no WhatsApp para marcar a apresentação. É gratuita e sem compromisso.</p>
+  passos.innerHTML = `<form class="passo on f" id="fc" novalidate><h3>Última etapa: seu contato</h3><p class="s">A gente te chama no WhatsApp para marcar a apresentação <b>online, por videochamada</b>. É gratuita e sem compromisso.</p>
     <div class="g2"><div><label for="cNome">Seu nome *</label><input id="cNome" autocomplete="name"></div><div><label for="cZap">WhatsApp com DDD *</label><input id="cZap" type="tel" inputmode="tel" autocomplete="tel" placeholder="(14) 99999-9999"></div></div>
     <div class="g2"><div><label for="cEmp">Nome da empresa</label><input id="cEmp" autocomplete="organization"></div><div><label for="cCid">Cidade</label><input id="cCid" autocomplete="address-level2"></div></div>
     <div class="g2"><div><label for="cEmail">E-mail (opcional)</label><input id="cEmail" type="email" autocomplete="email"></div><div><label for="cHora">Melhor horário</label><select id="cHora"><option>Qualquer horário</option><option>Manhã</option><option>Tarde</option><option>Noite</option></select></div></div>
@@ -271,8 +271,8 @@ async function enviar(e) {
   if (v('cEmail')) dados._replyto = v('cEmail');
   env.disabled = true; env.textContent = 'Enviando…';
   try {
-    const r = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(dados) });
-    if (!r.ok) throw new Error('http ' + r.status);
+    const ok = await wcEnviar(EMAIL, dados);
+    if (!ok) throw new Error('falhou');
     try { window.fbq && fbq('track', 'Lead', { content_name: 'Sistema sob medida' }); } catch (x) {}
     prog.style.width = '100%';
     passos.innerHTML = `<div class="passo on ok"><div class="big">✅</div><h3>Recebemos, ${esc(nome.split(' ')[0])}!</h3><p class="s" style="margin-top:6px">Em breve alguém da WC Solutions te chama no WhatsApp <b>${esc(v('cZap'))}</b> para marcar a sua apresentação.</p><a class="btn bg" href="#portfolio" style="margin-top:10px">Enquanto isso, veja os sistemas →</a></div>`;
