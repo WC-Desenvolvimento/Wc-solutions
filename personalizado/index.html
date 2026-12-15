@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sistema sob medida para o seu negócio | WC Solutions</title>
+<meta name="description" content="Sistemas no celular e no computador, do jeito do seu negócio. Você escolhe as funções numa reunião de apresentação e recebe com a sua marca.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Um sistema do jeito do seu negócio — WC Solutions">
+<meta property="og:description" content="Você escolhe as funções numa reunião de apresentação. Celular e computador, com a sua marca, sem mensalidade.">
+<meta property="og:image" content="https://wc-desenvolvimento.github.io/Wc-solutions/personalizado/og-personalizado.jpg?v=1">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://wc-desenvolvimento.github.io/Wc-solutions/personalizado/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0b0d">
+<link rel="icon" href="wc-azul-192.png"><link rel="apple-touch-icon" href="wc-azul-192.png">
+<script src="../comum/pixel.js"></script>
+<style>
+:root{--r:#e10600;--r2:#c8102e;--bg:#0b0b0d;--bg2:#141418;--bd:#26262d;--tx:#f4f4f6;--mut:#a7a7b0;--ok:#22c55e}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--tx);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.w{max-width:1120px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,11,13,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--bd)}
+.top .w{display:flex;align-items:center;gap:12px;height:60px}
+.top img{width:34px;height:34px;border-radius:8px}
+.top .cta{margin-left:auto;padding:9px 16px;font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;padding:16px 26px;font-weight:800;font-size:17px;text-decoration:none;cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.bp{background:linear-gradient(90deg,#ff3b30,var(--r2));color:#fff;box-shadow:0 10px 30px rgba(225,6,0,.35)}
+.bg{background:transparent;color:var(--tx);border:1px solid #3a3a44}
+section{padding:72px 0}
+h1{font-size:clamp(34px,5.4vw,58px);line-height:1.08;letter-spacing:-.02em;font-weight:900}
+h2{font-size:clamp(28px,4vw,42px);line-height:1.15;letter-spacing:-.015em;font-weight:900;margin-bottom:14px}
+h3{font-size:20px;line-height:1.25;margin-bottom:6px}
+.red{color:#ff4d42}.mut{color:var(--mut)}
+.tag{display:inline-block;background:rgba(225,6,0,.14);color:#ff7a72;border:1px solid rgba(225,6,0,.35);padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700;letter-spacing:.02em;margin-bottom:16px}
+.hero{padding:60px 0 70px;background:radial-gradient(900px 500px at 80% 10%,rgba(225,6,0,.28),transparent 60%)}
+.hero .w{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero p.l{font-size:19px;color:#d6d6dc;margin:18px 0 26px;max-width:580px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chips span{background:var(--bg2);border:1px solid var(--bd);padding:8px 12px;border-radius:10px;font-size:14px}
+.chips span::before{content:"✔ ";color:var(--ok);font-weight:900}
+.mosaico{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.mosaico img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:16px;border:2px solid #2b2b33;box-shadow:0 18px 40px rgba(0,0,0,.5)}
+.mosaico img:nth-child(2){transform:translateY(-18px)}
+.alt{background:var(--bg2);border-top:1px solid var(--bd);border-bottom:1px solid var(--bd)}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.card{background:#111115;border:1px solid var(--bd);border-radius:18px;padding:22px}
+.card .i{font-size:30px;margin-bottom:8px}
+.card p{color:#cfcfd6}
+.port{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
+.pc{background:#111115;border:1px solid var(--bd);border-radius:18px;overflow:hidden;cursor:pointer;transition:transform .2s,border-color .2s}
+.pc:hover{transform:translateY(-4px);border-color:#444}
+.pc .th{position:relative;aspect-ratio:16/10;background:#000;overflow:hidden}
+.pc .th img{width:100%;height:100%;object-fit:cover;object-position:top}
+.pc .th span{position:absolute;inset:auto 10px 10px auto;background:rgba(11,11,13,.85);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:800}
+.pc .c{padding:16px}
+.pc .c p{color:var(--mut);font-size:14px}
+.passos{counter-reset:p;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:26px}
+.passos .card{position:relative;padding-top:58px}
+.passos .card::before{counter-increment:p;content:counter(p);position:absolute;top:18px;left:22px;width:30px;height:30px;border-radius:50%;background:var(--r);display:grid;place-items:center;font-weight:900}
+/* questionário */
+.quiz{max-width:720px;margin:0 auto;background:#111115;border:2px solid var(--r);border-radius:26px;padding:28px 24px;box-shadow:0 20px 80px rgba(225,6,0,.2)}
+.prog{height:6px;background:#1d1d23;border-radius:6px;overflow:hidden;margin-bottom:20px}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff3b30,var(--r2));transition:width .35s}
+.passo{display:none;animation:f .3s ease-out}.passo.on{display:block}
+@keyframes f{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.passo h3{font-size:24px;margin-bottom:4px}
+.passo .s{color:var(--mut);margin-bottom:16px}
+.ops{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.op{display:flex;align-items:center;gap:10px;text-align:left;background:var(--bg2);border:1px solid var(--bd);color:var(--tx);border-radius:14px;padding:14px;font-size:16px;font-weight:600;cursor:pointer;font-family:inherit}
+.op:hover{border-color:#555}
+.op.sel{border-color:var(--r);background:rgba(225,6,0,.12)}
+.op .e{font-size:22px}
+.nav{display:flex;gap:10px;margin-top:18px}
+.nav .btn{flex:1;padding:14px}
+.f label{display:block;font-size:14px;color:#cfcfd6;margin:0 0 4px;font-weight:600}
+.f input,.f select,.f textarea{width:100%;background:#0f0f13;border:1px solid var(--bd);border-radius:12px;color:var(--tx);padding:12px 13px;font:inherit;font-size:16px;margin:0 0 12px}
+.f textarea{min-height:80px;resize:vertical}
+.f .g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lgpd{font-size:12px;color:#8f8f99;margin:2px 0 6px}
+.erro{color:#ff8a82;font-size:14px;margin-top:8px;display:none}
+.ok{text-align:center;padding:20px 0}
+.ok .big{font-size:56px}
+details{background:#111115;border:1px solid var(--bd);border-radius:14px;padding:18px 20px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:10px}
+summary::after{content:"+";color:#ff4d42;font-size:22px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:#cfcfd6;margin-top:10px}
+footer{border-top:1px solid var(--bd);padding:36px 0 60px;color:var(--mut);font-size:14px;text-align:center}
+.vbg{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;z-index:90;padding:14px;flex-direction:column;gap:12px}
+.vbg.on{display:flex}
+.vbg video{max-height:84vh;max-width:94vw;border-radius:16px;background:#000}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .6s,transform .6s}.rv.on{opacity:1;transform:none}
+@media (max-width:860px){
+  section{padding:56px 0}
+  .hero .w{grid-template-columns:1fr}
+  .g3,.passos,.port{grid-template-columns:1fr}
+  .g4{grid-template-columns:1fr 1fr}
+  .ops{grid-template-columns:1fr}
+  .f .g2{grid-template-columns:1fr}
+  .top .cta{display:none}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="w">
+  <img src="../oficina/img/wc-192.png" alt="WC Solutions"><b>WC Solutions</b>
+  <a href="#agendar" class="btn bp cta">Agendar apresentação</a>
+</div></header>
+
+<section class="hero"><div class="w">
+  <div>
+    <span class="tag">✨ SISTEMA SOB MEDIDA</span>
+    <h1>Um sistema do jeito do <span class="red">seu negócio.</span></h1>
+    <p class="l">Numa reunião de apresentação, você vê sistemas funcionando de verdade e escolhe o que quer no seu: clientes, agenda, orçamentos, caixa, estoque, relatórios… A gente monta e entrega no celular e no computador, com a sua marca.</p>
+    <a href="#agendar" class="btn bp">Quero agendar minha apresentação →</a>
+    <div class="chips"><span>Você escolhe as funções</span><span>Celular e computador</span><span>Funciona sem internet</span><span>Com a sua marca</span></div>
+  </div>
+  <div class="mosaico rv">
+    <img src="videos/meu-salao.jpg" alt="Sistema de salão">
+    <img src="videos/oficina.jpg" alt="Sistema de oficina">
+    <img src="videos/cantinho-caseiro.jpg" alt="Sistema de restaurante">
+  </div>
+</div></section>
+
+<section class="alt"><div class="w">
+  <h2 class="rv">Planilha, caderno e WhatsApp não dão conta</h2>
+  <p class="mut rv" style="font-size:18px;max-width:760px">Cada negócio tem um jeito de trabalhar. Sistemas prontos do mercado obrigam você a se adaptar a eles, cobram mensalidade todo mês e têm um monte de coisa que você nunca vai usar.</p>
+  <div class="g3" style="margin-top:26px">
+    <div class="card rv"><div class="i">🧩</div><h3>Só o que você usa</h3><p>Nada de tela confusa. O sistema tem as funções que você escolheu, com os nomes que você usa no dia a dia.</p></div>
+    <div class="card rv"><div class="i">🏷️</div><h3>Com a cara da sua empresa</h3><p>Seu nome, sua logo e suas cores no sistema, nos orçamentos em PDF e nas mensagens para os clientes.</p></div>
+    <div class="card rv"><div class="i">📈</div><h3>Cresce junto com você</h3><p>Precisou de algo novo? A gente acrescenta. Personalizações a partir de R$ 100, sem trocar de sistema.</p></div>
+  </div>
+</div></section>
+
+<section id="portfolio"><div class="w">
+  <div style="text-align:center;max-width:760px;margin:0 auto"><span class="tag">SISTEMAS QUE JÁ CRIAMOS</span><h2 class="rv">Veja alguns funcionando</h2><p class="mut rv" style="font-size:18px">Toque para assistir. Na reunião, você testa e diz o que quer no seu.</p></div>
+  <div class="port" id="port"></div>
+</div></section>
+
+<section class="alt"><div class="w">
+  <h2 class="rv" style="text-align:center">Como funciona</h2>
+  <div class="passos">
+    <div class="card rv"><h3>Responda 6 perguntas</h3><p class="mut">Leva 1 minuto e ajuda a gente a preparar a apresentação certa para você.</p></div>
+    <div class="card rv"><h3>Reunião de apresentação</h3><p class="mut">Online ou presencial. Mostramos sistemas funcionando e você escolhe o que quer no seu.</p></div>
+    <div class="card rv"><h3>Proposta sob medida</h3><p class="mut">Você recebe o orçamento com tudo o que foi combinado, sem letra miúda.</p></div>
+    <div class="card rv"><h3>Entrega e suporte</h3><p class="mut">Instalamos no celular e no computador, com a sua marca, e ensinamos a usar.</p></div>
+  </div>
+</div></section>
+
+<section><div class="w">
+  <h2 class="rv" style="text-align:center;margin-bottom:24px">O que pode ter no seu sistema</h2>
+  <div class="g4">
+    <div class="card rv"><div class="i">👥</div><h3>Clientes</h3><p class="mut">Cadastro, histórico e aniversariantes</p></div>
+    <div class="card rv"><div class="i">📅</div><h3>Agenda</h3><p class="mut">Horários, lembretes e avisos</p></div>
+    <div class="card rv"><div class="i">🧾</div><h3>Orçamentos e pedidos</h3><p class="mut">PDF e envio pelo WhatsApp</p></div>
+    <div class="card rv"><div class="i">💰</div><h3>Caixa e financeiro</h3><p class="mut">Entradas, saídas e contas a pagar</p></div>
+    <div class="card rv"><div class="i">📦</div><h3>Estoque</h3><p class="mut">Produtos e aviso de estoque baixo</p></div>
+    <div class="card rv"><div class="i">🧑‍🔧</div><h3>Equipe</h3><p class="mut">Comissões e acesso por pessoa</p></div>
+    <div class="card rv"><div class="i">📊</div><h3>Relatórios</h3><p class="mut">Lucro, vendas e Excel</p></div>
+    <div class="card rv"><div class="i">💾</div><h3>Backup</h3><p class="mut">Seus dados sempre com você</p></div>
+  </div>
+</div></section>
+
+<section class="alt" id="agendar"><div class="w">
+  <div style="text-align:center;max-width:720px;margin:0 auto 26px"><span class="tag">AGENDE SUA APRESENTAÇÃO</span><h2>Conte um pouco do seu negócio</h2><p class="mut" style="font-size:18px">São 6 perguntas rápidas. No final, deixe seu contato que a gente chama para marcar a reunião.</p></div>
+  <div class="quiz" id="quiz">
+    <div class="prog"><i id="prog"></i></div>
+    <div id="passos"></div>
+  </div>
+</div></section>
+
+<section><div class="w" style="max-width:820px">
+  <h2 class="rv" style="text-align:center;margin-bottom:24px">Perguntas frequentes</h2>
+  <details><summary>Quanto custa um sistema?</summary><p>Depende do que você escolher. Sistemas prontos para o seu ramo saem a partir de R$ 697. Um sistema sob medida tem o valor definido depois da reunião, com tudo combinado por escrito.</p></details>
+  <details><summary>Tem mensalidade?</summary><p>Na maioria dos casos, não: você paga uma vez e o sistema é seu. Se o seu sistema precisar de dados na nuvem (vários aparelhos sincronizando ao mesmo tempo), combinamos isso na reunião.</p></details>
+  <details><summary>Quanto tempo para ficar pronto?</summary><p>Sistemas baseados nos que já temos ficam prontos em poucos dias. Projetos totalmente novos têm o prazo combinado na proposta.</p></details>
+  <details><summary>A reunião é cobrada?</summary><p>Não. A apresentação é gratuita e sem compromisso.</p></details>
+  <details><summary>Funciona no celular e no computador?</summary><p>Sim. Instala como aplicativo no Android, no iPhone e no computador, direto pelo navegador, e funciona mesmo sem internet.</p></details>
+  <details><summary>E se eu precisar mudar algo depois?</summary><p>A gente ajusta. Personalizações a partir de R$ 100 cada.</p></details>
+</div></section>
+
+<footer><div class="w">
+  <img src="../oficina/img/wc-192.png" alt="" width="44" height="44" style="border-radius:10px"><br>
+  <b style="color:#fff">WC Solutions</b> · Sistemas para o seu negócio<br>
+  sistemas.wc01@gmail.com · <a href="../oficina/">Sistema para Oficina Mecânica</a>
+</div></footer>
+
+<div class="vbg" id="mVid"><video id="vid" controls playsinline></video><button class="btn bg" id="vFechar">Fechar</button></div>
+
+<script>
+const EMAIL = 'sistemas.wc01@gmail.com';
+const ENDPOINT = 'https://formsubmit.co/ajax/' + EMAIL;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+/* ===== Portfólio ===== */
+const PORT = [
+  ['oficina', 'Oficina mecânica', 'Orçamentos, OS, histórico por placa e caixa'],
+  ['meu-salao', 'Salão de beleza', 'Agenda, clientes, comandas e comissões'],
+  ['cantinho-caseiro', 'Restaurante', 'Entradas, saídas, contas a pagar e lucro'],
+  ['igreja', 'Igreja', 'Membros, finanças e agenda'],
+  ['wc-crm', 'CRM de vendas', 'Leads, funil, comissões e metas'],
+  ['masterdriver360', 'Treinamento de motoristas', 'Vistorias, NR12 e relatórios'],
+  ['palavra-divina', 'App para pregadores', 'Esboços, Bíblia e ferramentas'],
+  ['amigos-do-bilhar', 'Campeonatos', 'Jogadores, tabela e classificação'],
+  ['turma-da-ana', 'App infantil', 'Colorir, letras e joguinhos']
+];
+document.getElementById('port').innerHTML = PORT.map(([id, t, d]) => `<div class="pc rv" data-v="${id}"><div class="th"><img src="videos/${id}.jpg" alt="" loading="lazy"><span>▶ Assistir</span></div><div class="c"><h3>${esc(t)}</h3><p>${esc(d)}</p></div></div>`).join('');
+const mVid = document.getElementById('mVid'), vid = document.getElementById('vid');
+document.getElementById('port').onclick = e => { const c = e.target.closest('[data-v]'); if (!c) return; vid.src = 'videos/' + c.dataset.v + '.mp4'; mVid.classList.add('on'); vid.play().catch(() => {}); try { window.fbq && fbq('track', 'ViewContent', { content_name: c.dataset.v }); } catch (x) {} };
+const fecharVid = () => { vid.pause(); vid.removeAttribute('src'); vid.load(); mVid.classList.remove('on'); };
+document.getElementById('vFechar').onclick = fecharVid; mVid.onclick = e => { if (e.target === mVid) fecharVid(); };
+
+/* ===== Questionário ===== */
+const PERG = [
+  { k: 'Ramo', h: 'Qual é o seu tipo de negócio?', ops: [['🔧', 'Oficina / autopeças'], ['💇', 'Salão, barbearia ou estética'], ['🍽️', 'Restaurante, lanchonete ou delivery'], ['🛍️', 'Loja / comércio'], ['🧰', 'Prestação de serviços'], ['🚚', 'Empresa, indústria ou transporte'], ['⛪', 'Igreja / associação / ONG'], ['✍️', 'Outro']] },
+  { k: 'Precisa controlar', h: 'O que você mais precisa controlar?', s: 'Pode marcar mais de uma.', multi: true, ops: [['👥', 'Clientes'], ['📅', 'Agenda e horários'], ['🧾', 'Orçamentos e pedidos'], ['💰', 'Caixa e financeiro'], ['📦', 'Estoque'], ['🧑‍🔧', 'Equipe e comissões'], ['🎯', 'Vendas e funil'], ['📊', 'Relatórios']] },
+  { k: 'Hoje usa', h: 'Como você controla isso hoje?', ops: [['📒', 'Caderno ou papel'], ['📊', 'Planilha'], ['💳', 'Outro sistema que eu pago'], ['💬', 'WhatsApp / de cabeça']] },
+  { k: 'Pessoas', h: 'Quantas pessoas vão usar o sistema?', ops: [['🙋', 'Só eu'], ['👥', '2 a 5'], ['🏢', '6 a 20'], ['🏭', 'Mais de 20']] },
+  { k: 'Quando', h: 'Quando você gostaria de começar?', ops: [['⚡', 'Agora / este mês'], ['📆', 'No próximo mês'], ['🔍', 'Só estou pesquisando']] },
+  { k: 'Reunião', h: 'Como prefere a reunião de apresentação?', ops: [['💻', 'Online (vídeo chamada)'], ['🤝', 'Presencial (Piraju e região)'], ['🤷', 'Tanto faz']] }
+];
+const resp = {}; let at = 0;
+const passos = document.getElementById('passos'), prog = document.getElementById('prog');
+function telaPergunta(i) {
+  const p = PERG[i], sel = [].concat(resp[p.k] || []);
+  passos.innerHTML = `<div class="passo on"><h3>${esc(p.h)}</h3><p class="s">${p.s ? esc(p.s) : `Pergunta ${i + 1} de ${PERG.length}`}</p>
+    <div class="ops">${p.ops.map(([e, t]) => `<button type="button" class="op${sel.includes(t) ? ' sel' : ''}" data-t="${esc(t)}"><span class="e">${e}</span>${esc(t)}</button>`).join('')}</div>
+    <div class="nav">${i ? '<button type="button" class="btn bg" id="qV">← Voltar</button>' : ''}${p.multi ? '<button type="button" class="btn bp" id="qA">Continuar →</button>' : ''}</div></div>`;
+  prog.style.width = (i / (PERG.length + 1) * 100) + '%';
+  passos.querySelectorAll('.op').forEach(b => b.onclick = () => {
+    if (p.multi) { b.classList.toggle('sel'); resp[p.k] = [...passos.querySelectorAll('.op.sel')].map(x => x.dataset.t); }
+    else { resp[p.k] = b.dataset.t; avancar(); }
+  });
+  const v = document.getElementById('qV'); if (v) v.onclick = () => { at--; telaPergunta(at); };
+  const a = document.getElementById('qA'); if (a) a.onclick = () => { if (!(resp[p.k] || []).length) { a.textContent = 'Marque pelo menos uma'; return; } avancar(); };
+}
+function avancar() { at++; if (at < PERG.length) telaPergunta(at); else telaContato(); }
+function telaContato() {
+  prog.style.width = (PERG.length / (PERG.length + 1) * 100) + '%';
+  passos.innerHTML = `<form class="passo on f" id="fc" novalidate><h3>Última etapa: seu contato</h3><p class="s">A gente te chama no WhatsApp para marcar a apresentação. É gratuita e sem compromisso.</p>
+    <div class="g2"><div><label for="cNome">Seu nome *</label><input id="cNome" autocomplete="name"></div><div><label for="cZap">WhatsApp com DDD *</label><input id="cZap" type="tel" inputmode="tel" autocomplete="tel" placeholder="(14) 99999-9999"></div></div>
+    <div class="g2"><div><label for="cEmp">Nome da empresa</label><input id="cEmp" autocomplete="organization"></div><div><label for="cCid">Cidade</label><input id="cCid" autocomplete="address-level2"></div></div>
+    <div class="g2"><div><label for="cEmail">E-mail (opcional)</label><input id="cEmail" type="email" autocomplete="email"></div><div><label for="cHora">Melhor horário</label><select id="cHora"><option>Qualquer horário</option><option>Manhã</option><option>Tarde</option><option>Noite</option></select></div></div>
+    <label for="cMsg">Quer contar mais alguma coisa? (opcional)</label><textarea id="cMsg" placeholder="Ex.: hoje perco muito tempo fazendo orçamento à mão…"></textarea>
+    <input id="cHp" style="position:absolute;left:-9999px" tabindex="-1" autocomplete="off">
+    <p class="lgpd">Ao enviar, você autoriza a WC Solutions a entrar em contato pelo WhatsApp e e-mail informados, só para falar sobre a apresentação. Seus dados não são compartilhados.</p>
+    <div class="nav"><button type="button" class="btn bg" id="qV">← Voltar</button><button type="submit" class="btn bp" id="cEnv">Quero minha apresentação</button></div>
+    <p class="erro" id="cErro"></p></form>`;
+  const zap = document.getElementById('cZap');
+  zap.oninput = () => { const d = zap.value.replace(/\D/g, '').slice(0, 11); zap.value = d.length > 6 ? `(${d.slice(0, 2)}) ${d.slice(2, d.length - 4)}-${d.slice(-4)}` : d.length > 2 ? `(${d.slice(0, 2)}) ${d.slice(2)}` : d; };
+  document.getElementById('qV').onclick = () => { at = PERG.length - 1; telaPergunta(at); };
+  document.getElementById('fc').onsubmit = enviar;
+}
+async function enviar(e) {
+  e.preventDefault();
+  const v = id => document.getElementById(id).value.trim(), erro = document.getElementById('cErro'), env = document.getElementById('cEnv');
+  const nome = v('cNome'), dig = v('cZap').replace(/\D/g, '');
+  erro.style.display = 'none';
+  if (nome.length < 2) { erro.textContent = 'Informe seu nome.'; erro.style.display = 'block'; return; }
+  if (dig.length < 10) { erro.textContent = 'Informe o WhatsApp com DDD.'; erro.style.display = 'block'; return; }
+  if (v('cHp')) return;
+  const dados = Object.assign({ _subject: '✨ Pedido de apresentação — ' + nome + (v('cEmp') ? ' (' + v('cEmp') + ')' : ''), _template: 'table', _captcha: 'false',
+    Nome: nome, WhatsApp: v('cZap'), 'Link para chamar': 'https://wa.me/55' + dig, Empresa: v('cEmp') || '—', Cidade: v('cCid') || '—', 'E-mail': v('cEmail') || '—', 'Melhor horário': v('cHora') },
+    Object.fromEntries(PERG.map(p => [p.k, [].concat(resp[p.k] || ['—']).join(', ')])),
+    { Mensagem: v('cMsg') || '—', Página: location.href, Data: new Date().toLocaleString('pt-BR') });
+  if (v('cEmail')) dados._replyto = v('cEmail');
+  env.disabled = true; env.textContent = 'Enviando…';
+  try {
+    const r = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(dados) });
+    if (!r.ok) throw new Error('http ' + r.status);
+    try { window.fbq && fbq('track', 'Lead', { content_name: 'Sistema sob medida' }); } catch (x) {}
+    prog.style.width = '100%';
+    passos.innerHTML = `<div class="passo on ok"><div class="big">✅</div><h3>Recebemos, ${esc(nome.split(' ')[0])}!</h3><p class="s" style="margin-top:6px">Em breve alguém da WC Solutions te chama no WhatsApp <b>${esc(v('cZap'))}</b> para marcar a sua apresentação.</p><a class="btn bg" href="#portfolio" style="margin-top:10px">Enquanto isso, veja os sistemas →</a></div>`;
+  } catch (err) {
+    erro.innerHTML = 'Não conseguimos enviar agora. Tente de novo ou mande um e-mail para <a href="mailto:' + EMAIL + '" style="color:#fff">' + EMAIL + '</a>.'; erro.style.display = 'block';
+    env.disabled = false; env.textContent = 'Quero minha apresentação';
+  }
+}
+telaPergunta(0);
+
+/* animação ao rolar */
+const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('on'); io.unobserve(x.target); } }), { threshold: .12 });
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+</script>
+</body>
+</html>

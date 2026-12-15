@@ -5,6 +5,7 @@
   const EMAIL_DESTINO = 'sistemas.wc01@gmail.com';
   const ENDPOINT = 'https://formsubmit.co/ajax/' + EMAIL_DESTINO;
 
+  const CFG = Object.assign({ empresa: 'Nome da oficina (opcional)', titulo: '📲 Prefere conversar pelo WhatsApp?', texto: 'Deixe seu nome e WhatsApp que a gente te chama para conversar, sem compromisso.', assunto: 'Novo contato pelo site' }, window.CT_CFG || {});
   const css = `
   .ct-bg{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;padding:16px}
   .ct-bg.on{display:flex}
@@ -29,13 +30,13 @@
   const html = `
   <div class="ct-bg" id="ctBg"><div class="ct" role="dialog" aria-modal="true" aria-labelledby="ctTit">
     <form id="ctForm" novalidate>
-      <h3 id="ctTit">📲 Prefere conversar pelo WhatsApp?</h3>
-      <p class="s">Deixe seu nome e WhatsApp que a gente te chama para conversar, sem compromisso.</p>
+      <h3 id="ctTit">${CFG.titulo}</h3>
+      <p class="s">${CFG.texto}</p>
       <label for="ctNome">Seu nome *</label>
       <input id="ctNome" name="nome" autocomplete="name" required>
       <label for="ctZap">WhatsApp com DDD *</label>
       <input id="ctZap" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="(14) 99999-9999" required>
-      <label for="ctOf">Nome da oficina (opcional)</label>
+      <label for="ctOf">${CFG.empresa}</label>
       <input id="ctOf" name="oficina" autocomplete="organization">
       <label for="ctHora">Melhor horário para falar</label>
       <select id="ctHora" name="horario"><option>Qualquer horário</option><option>Manhã</option><option>Tarde</option><option>Noite</option></select>
@@ -76,10 +77,10 @@
       if (dig.length < 10) { erro.textContent = 'Informe o WhatsApp com DDD.'; erro.style.display = 'block'; zap.focus(); return; }
       if (f._honey.value) return;
       const dados = {
-        _subject: '📲 Novo contato pelo site — ' + nome,
+        _subject: '📲 ' + CFG.assunto + ' — ' + nome,
         _template: 'table', _captcha: 'false',
         Nome: nome, WhatsApp: f.whatsapp.value, 'Link para chamar': 'https://wa.me/55' + dig,
-        Oficina: f.oficina.value.trim() || '—', 'Melhor horário': f.horario.value,
+        Empresa: f.oficina.value.trim() || '—', 'Melhor horário': f.horario.value,
         Mensagem: f.mensagem.value.trim() || '—',
         Motivo: bg.dataset.motivo || '—', Página: location.href, Data: new Date().toLocaleString('pt-BR')
       };
@@ -87,6 +88,7 @@
       try {
         const r = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(dados) });
         if (!r.ok) throw new Error('http ' + r.status);
+        try { window.fbq && fbq('track', 'Lead', { content_name: bg.dataset.motivo || 'contato' }); } catch (x) {}
         document.getElementById('ctOkNum').textContent = f.whatsapp.value;
         f.style.display = 'none'; document.getElementById('ctOk').style.display = 'block';
         try { sessionStorage.setItem('wc_deixou_contato', '1'); } catch (x) {}
