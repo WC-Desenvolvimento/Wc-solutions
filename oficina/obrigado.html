@@ -21,7 +21,7 @@ h1{font-size:30px;line-height:1.2;margin-bottom:10px}
 .p b{display:block}
 .p span{color:#a7a7b0;font-size:15px}
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border-radius:14px;padding:17px;font-weight:800;font-size:17px;text-decoration:none;margin-bottom:10px}
-.bw{background:#25d366;color:#08260f}
+.bw{background:#fff;color:#111}
 .mut{color:#a7a7b0;font-size:14px;margin-top:18px}
 img.logo{width:48px;height:48px;border-radius:12px}
 </style>
@@ -33,16 +33,16 @@ img.logo{width:48px;height:48px;border-radius:12px}
   <h1>Compra confirmada! 🎉</h1>
   <p class="sub">Obrigado por escolher a WC Solutions. Agora vamos preparar o sistema com a cara da sua oficina.</p>
   <div class="passos">
-    <div class="p"><div class="n">1</div><div><b>Mande a logo da oficina (opcional)</b><span>Toque no botão verde abaixo e envie a logo pelo WhatsApp. Se não tiver, a gente usa o nome da oficina.</span></div></div>
+    <div class="p"><div class="n">1</div><div><b>Mande a logo da oficina (opcional)</b><span>Toque no botão abaixo e envie a logo por e-mail. Se não tiver, a gente usa o nome da oficina.</span></div></div>
     <div class="p"><div class="n">2</div><div><b>Preparamos o seu sistema</b><span>Com o nome, o telefone e a logo da sua oficina, usuário e senha só seus.</span></div></div>
-    <div class="p"><div class="n">3</div><div><b>Você recebe em até 24 horas</b><span>No seu e-mail e no WhatsApp, com o botão "Instalar" e o passo a passo.</span></div></div>
-    <div class="p"><div class="n">4</div><div><b>Comece a usar</b><span>Cadastre suas peças e serviços e faça o primeiro orçamento. Estamos no WhatsApp para ajudar.</span></div></div>
+    <div class="p"><div class="n">3</div><div><b>Você recebe em até 24 horas</b><span>No seu e-mail, com o botão "Instalar" e o passo a passo.</span></div></div>
+    <div class="p"><div class="n">4</div><div><b>Comece a usar</b><span>Cadastre suas peças e serviços e faça o primeiro orçamento. Qualquer dúvida, é só mandar um e-mail.</span></div></div>
   </div>
-  <a class="btn bw" id="wa" href="#" target="_blank" rel="noopener">💬 Enviar a logo / falar com o suporte</a>
-  <p class="mut">Confira também a caixa de spam e a aba "Promoções" do seu e-mail.<br>Suporte: (11) 96606-4058 · sistemas.wc01@gmail.com</p>
+  <a class="btn bw" id="wa" href="#">✉️ Enviar a logo / falar com o suporte</a>
+  <p class="mut">Confira também a caixa de spam e a aba "Promoções" do seu e-mail.<br>Suporte: sistemas.wc01@gmail.com</p>
 </div>
 <script>
-document.getElementById('wa').href = 'https://wa.me/5511966064058?text=' + encodeURIComponent('Olá! Acabei de comprar o Sistema para Oficina. Segue a logo da minha oficina:');
+document.getElementById('wa').href = 'mailto:sistemas.wc01@gmail.com?subject=' + encodeURIComponent('Logo da minha oficina') + '&body=' + encodeURIComponent('Olá! Acabei de comprar o Sistema para Oficina. Segue em anexo a logo da minha oficina.\n\nNome da oficina: ');
 </script>
 </body>
 </html>
