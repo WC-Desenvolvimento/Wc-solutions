@@ -26,9 +26,14 @@ h1{font-size:26px;margin:14px 0 4px}
 .lk b{display:block;font-size:17px}
 .lk small{color:#a7a7b0;font-size:14px}
 .lk::after{content:"›";margin-left:auto;font-size:28px;color:#ff4d42}
-.lk.dest{background:linear-gradient(90deg,#ff3b30,#c8102e);border-color:transparent}
-.lk.dest small{color:#ffe1de}.lk.dest::after{color:#fff}
-.lk.azul{border-color:#2f6fe0;background:linear-gradient(90deg,rgba(47,111,224,.25),#141418)}
+.cd{display:block;text-decoration:none;color:#fff;background:#141418;border:1px solid #3a3a44;border-radius:20px;overflow:hidden;margin-bottom:16px;text-align:left;transition:transform .15s,border-color .15s}
+.cd:hover{transform:translateY(-2px);border-color:#ff4d42}
+.cd img{display:block;width:100%;height:auto;aspect-ratio:1200/630}
+.cd .t{display:flex;align-items:center;gap:12px;padding:14px 16px}
+.cd b{display:block;font-size:17px;line-height:1.25}
+.cd small{color:#b4b4bd;font-size:14px}
+.cd .ir{margin-left:auto;flex-shrink:0;background:linear-gradient(90deg,#ff3b30,#c8102e);border-radius:99px;padding:10px 16px;font-weight:700;font-size:15px}
+.cd:focus-visible,.lk:focus-visible{outline:3px solid #ff8a80;outline-offset:2px}
 .rod{color:#7d7d87;font-size:13px;margin-top:24px}
 </style>
 </head>
@@ -38,8 +43,8 @@ h1{font-size:26px;margin:14px 0 4px}
   <h1>WC Solutions</h1>
   <p class="bio">Sistemas para o seu negócio, no celular e no computador. Sem mensalidade, com a sua marca.</p>
 
-  <a class="lk dest" href="oficina/"><span class="e">🔧</span><span><b>Sistema para Oficina Mecânica</b><small>Orçamento no WhatsApp, histórico por placa e caixa · R$ 697</small></span></a>
-  <a class="lk azul" href="personalizado/"><span class="e">✨</span><span><b>Sistema sob medida para o seu negócio</b><small>Você escolhe as funções numa apresentação gratuita</small></span></a>
+  <a class="cd" href="oficina/"><img src="oficina/img/og-oficina.jpg" width="1200" height="630" alt="Telas do Sistema para Oficina Mecânica"><span class="t"><span><b>Sistema para Oficina Mecânica</b><small>R$ 697 uma vez só, sem mensalidade</small></span><span class="ir">Ver</span></span></a>
+  <a class="cd" href="personalizado/"><img src="personalizado/og-personalizado.jpg" width="1200" height="630" alt="Telas de sistemas feitos sob medida"><span class="t"><span><b>Sistemas para o seu negócio</b><small>Sob medida, com apresentação gratuita</small></span><span class="ir">Ver</span></span></a>
   <a class="lk" href="personalizado/#portfolio"><span class="e">🎬</span><span><b>Veja sistemas funcionando</b><small>Salão, restaurante, igreja, CRM de vendas e mais</small></span></a>
   <button class="lk" data-contato="Link da bio do Instagram"><span class="e">📲</span><span><b>Quero que me chamem no WhatsApp</b><small>Deixe seu contato que a gente te chama</small></span></button>
   <a class="lk" href="mailto:sistemas.wc01@gmail.com?subject=Contato%20pelo%20Instagram"><span class="e">✉️</span><span><b>Mandar um e-mail</b><small>sistemas.wc01@gmail.com</small></span></a>
