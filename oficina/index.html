@@ -106,6 +106,7 @@ footer{border-top:1px solid var(--bd);padding:36px 0 110px;color:var(--mut);font
 .barra .btn{flex:1;padding:13px;font-size:16px}
 .barra small{color:var(--mut);line-height:1.2}
 .barra b{color:#fff;font-size:18px}
+.demo{max-width:400px;margin:0 auto;border:10px solid #22222a;border-radius:40px;overflow:hidden;background:#fff;box-shadow:0 20px 60px rgba(0,0,0,.5)}.demo .tela{aspect-ratio:390/780;display:flex;align-items:center;justify-content:center;background:#0d0d10}.demo iframe{width:100%;height:100%;border:0;display:block}.esc a,.esc button{width:100%}
 .modal{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;padding:20px}
 .modal.on{display:flex}
 .modal .c{background:#141418;border:1px solid var(--bd);border-radius:22px;padding:28px 24px;max-width:430px;width:100%;text-align:center;animation:sb .25s ease-out}
@@ -211,6 +212,13 @@ footer{border-top:1px solid var(--bd);padding:36px 0 110px;color:var(--mut);font
       <ul><li>Caixa do dia, da semana e do mês</li><li>Entradas por forma de pagamento (Pix, cartão, dinheiro)</li><li>Exporta para Excel e imprime</li></ul></div>
     <div class="cel rv"><video data-src="videos/caixa.mp4" poster="videos/caixa.jpg" muted loop playsinline></video></div>
   </div>
+
+<section id="teste" style="padding-top:10px"><div class="w" style="max-width:860px;text-align:center">
+  <h2 class="rv">Teste o sistema agora, aqui mesmo</h2>
+  <p class="mut rv" style="font-size:18px;margin:8px 0 22px">É a versão de demonstração, com dados de exemplo. Toque, crie um orçamento e veja como funciona.</p>
+  <div class="demo rv"><div class="tela" id="demoTela"><button class="btn bp" id="demoAbrir">▶ Abrir a demonstração</button></div></div>
+  <p class="mut" style="margin-top:12px;font-size:14px">No computador, a demonstração aparece no formato de celular. <a href="https://wc-desenvolvimento.github.io/demos/oficina/" target="_blank" rel="noopener" style="color:inherit">Abrir em tela cheia</a></p>
+</div></section>
 </div></section>
 
 <section class="dor"><div class="w">
@@ -314,7 +322,6 @@ footer{border-top:1px solid var(--bd);padding:36px 0 110px;color:var(--mut);font
   <h2 class="rv">Sua oficina merece trabalhar organizada</h2>
   <p class="mut rv" style="font-size:18px;margin-bottom:24px">Pague uma vez e use para sempre.</p>
   <a href="#oferta" class="btn bp">Quero o sistema por R$ 697 →</a>
-  <p style="margin-top:18px"><a class="btn bg" id="waDuvida" href="#">✉️ Tirar dúvida por e-mail</a></p>
   <p style="margin-top:10px"><button class="btn bg" data-contato="Página de vendas — final">📲 Quero que me chamem no WhatsApp</button></p>
 </div></section>
 
@@ -337,6 +344,15 @@ footer{border-top:1px solid var(--bd);padding:36px 0 110px;color:var(--mut);font
   <button class="btn bg" id="fecharSair" style="width:100%">Continuar vendo a página</button>
 </div></div>
 
+<div class="modal esc" id="mEscolha"><div class="c">
+  <div style="font-size:42px">🛠️</div>
+  <h3>Como você prefere?</h3>
+  <p>Sistema para oficina, pagamento único de R$ 697.</p>
+  <a class="btn bp" id="escComprar" href="#">Comprar agora</a>
+  <button class="btn bg" data-contato="Página de vendas — escolha" style="font-size:16px">📲 Quero que me chamem no WhatsApp</button>
+  <button class="btn bg" id="escFechar" style="font-size:15px;border:0">Voltar para a página</button>
+</div></div>
+
 <script src="contato.js"></script>
 <script>
 /* ===== CONFIGURAÇÃO ===== */
@@ -347,11 +363,21 @@ const wa = t => 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Sistema pa
 const qs = location.search;
 const linkCompra = () => CHECKOUT + (qs ? (CHECKOUT.includes('?') ? '&' : '?') + qs.replace(/^\?/, '') : '');
 document.getElementById('ano').textContent = new Date().getFullYear();
-['waRod', 'waDuvida'].forEach(id => document.getElementById(id).href = wa('Olá! Vi a página do Sistema para Oficina e tenho uma dúvida.'));
+['waRod'].forEach(id => document.getElementById(id).href = wa('Olá! Vi a página do Sistema para Oficina e tenho uma dúvida.'));
 const btC = document.getElementById('comprar');
 btC.href = linkCompra();
 let comprou = false;
 btC.addEventListener('click', () => { comprou = true; sessionStorage.setItem('wc_clicou_comprar', '1'); });
+
+/* "Quero o sistema": escolher entre comprar e ser chamado, sem sair da página */
+const mEsc = document.getElementById('mEscolha'), escC = document.getElementById('escComprar');
+escC.href = linkCompra();
+escC.addEventListener('click', () => { comprou = true; sessionStorage.setItem('wc_clicou_comprar', '1'); });
+document.querySelectorAll('a[href="#oferta"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); mEsc.classList.add('on'); }));
+document.getElementById('escFechar').onclick = () => mEsc.classList.remove('on');
+mEsc.querySelector('[data-contato]').addEventListener('click', () => mEsc.classList.remove('on'));
+/* demonstração dentro da página */
+document.getElementById('demoAbrir').onclick = () => { document.getElementById('demoTela').innerHTML = '<iframe src="https://wc-desenvolvimento.github.io/demos/oficina/" title="Demonstração do sistema para oficina" loading="lazy"></iframe>'; };
 
 /* animação ao rolar + vídeos que só carregam quando aparecem */
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), { threshold: .12 });
@@ -386,6 +412,7 @@ document.addEventListener('mouseout', e => { if (!e.relatedTarget && e.clientY <
 // celular: botão "voltar" depois de ver o preço
 history.pushState({ wc: 1 }, '');
 addEventListener('popstate', () => {
+  if (location.hash) return;
   if (!comprou && viuPreco && !jaPerguntou()) { sessionStorage.setItem('wc_perguntou', '1'); location.replace('por-que.html'); }
   else history.back();
 });
