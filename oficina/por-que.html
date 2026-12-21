@@ -70,7 +70,7 @@ const motivo = { principal: '', detalhe: '' };
 
 const B = {
   comprar: (t = 'Agora sim, quero comprar →') => ({ t, cls: 'bp', href: compra(), alvo: !CHECKOUT }),
-  contato: () => ({ t: '📲 Prefiro que me chamem no WhatsApp', cls: 'bg', contato: true }),
+  contato: () => ({ t: '📲 Prefiro que entre em contato', cls: 'bg', contato: true }),
   whats: (t, msg) => ({ t: '✉️ ' + t, cls: 'bw', wa: msg }),
   ir: (t, id, cls = 'bg') => ({ t, cls, ir: id }),
 };

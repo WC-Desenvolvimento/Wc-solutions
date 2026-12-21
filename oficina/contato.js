@@ -26,7 +26,7 @@ window.wcEnviar = async function (email, dados) {
   });
 };
 }
-/* Formulário "Quero que me chamem no WhatsApp"
+/* Formulário "Prefiro que entre em contato"
    O cliente deixa nome e WhatsApp; os dados chegam por e-mail (FormSubmit).
    Uso: abrirContato({ motivo: 'texto' }) */
 (function () {
@@ -73,7 +73,7 @@ window.wcEnviar = async function (email, dados) {
       <input class="ct-hp" name="_honey" tabindex="-1" autocomplete="off">
       <p class="lgpd">Ao enviar, você autoriza a WC Solutions a entrar em contato pelo WhatsApp informado só para falar sobre o sistema. Seus dados não são compartilhados.</p>
       <p class="erro" id="ctErro"></p>
-      <button type="submit" class="env" id="ctEnv">Quero que me chamem</button>
+      <button type="submit" class="env" id="ctEnv">Quero que entrem em contato</button>
       <button type="button" class="fe" id="ctFe">Fechar</button>
     </form>
     <div class="ok" id="ctOk" style="display:none">
@@ -124,7 +124,7 @@ window.wcEnviar = async function (email, dados) {
       } catch (err) {
         erro.innerHTML = 'Não conseguimos enviar agora. Tente de novo ou mande um e-mail para <a href="mailto:' + EMAIL_DESTINO + '" style="color:#fff">' + EMAIL_DESTINO + '</a>.';
         erro.style.display = 'block';
-      } finally { env.disabled = false; env.textContent = 'Quero que me chamem'; }
+      } finally { env.disabled = false; env.textContent = 'Quero que entrem em contato'; }
     });
   }
 
