@@ -174,6 +174,17 @@ footer{border-top:1px solid var(--bd);padding:36px 0 60px;color:var(--mut);font-
   </div>
 </div></section>
 
+<section><div class="w">
+  <h2 class="rv" style="text-align:center;margin-bottom:10px">Também fazemos para a sua empresa</h2>
+  <p class="mut rv" style="text-align:center;font-size:18px;margin-bottom:24px">Peça junto com o sistema ou separado. É só marcar nas perguntas logo abaixo.</p>
+  <div class="g4">
+    <div class="card rv"><div class="i">🌐</div><h3>Site e página de venda</h3><p class="mut">Com botão de contato e a sua marca</p></div>
+    <div class="card rv"><div class="i">📣</div><h3>Anúncios</h3><p class="mut">Campanhas no Instagram e no Facebook</p></div>
+    <div class="card rv"><div class="i">✍️</div><h3>Textos que vendem</h3><p class="mut">Legendas, propostas e mensagens</p></div>
+    <div class="card rv"><div class="i">🤖</div><h3>Automação com IA</h3><p class="mut">Tarefas repetidas da rotina</p></div>
+  </div>
+</div></section>
+
 <section class="alt" id="agendar"><div class="w">
   <div style="text-align:center;max-width:720px;margin:0 auto 26px"><span class="tag">AGENDE SUA APRESENTAÇÃO</span><h2>Conte um pouco do seu negócio</h2><p class="mut" style="font-size:18px">São 6 perguntas rápidas. No final, deixe seu contato que a gente chama para marcar a reunião.</p></div>
   <div class="quiz" id="quiz">
@@ -227,7 +238,7 @@ document.getElementById('vFechar').onclick = fecharVid; mVid.onclick = e => { if
 /* ===== Questionário ===== */
 const PERG = [
   { k: 'Ramo', h: 'Qual é o seu tipo de negócio?', ops: [['🔧', 'Oficina / autopeças'], ['💇', 'Salão, barbearia ou estética'], ['🍽️', 'Restaurante, lanchonete ou delivery'], ['🛍️', 'Loja / comércio'], ['🧰', 'Prestação de serviços'], ['🚚', 'Empresa, indústria ou transporte'], ['⛪', 'Igreja / associação / ONG'], ['✍️', 'Outro']] },
-  { k: 'Precisa controlar', h: 'O que você mais precisa controlar?', s: 'Pode marcar mais de uma.', multi: true, ops: [['👥', 'Clientes'], ['📅', 'Agenda e horários'], ['🧾', 'Orçamentos e pedidos'], ['💰', 'Caixa e financeiro'], ['📦', 'Estoque'], ['🧑‍🔧', 'Equipe e comissões'], ['🎯', 'Vendas e funil'], ['📊', 'Relatórios']] },
+  { k: 'Precisa controlar', h: 'O que a sua empresa mais precisa?', s: 'Pode marcar mais de uma.', multi: true, ops: [['👥', 'Clientes'], ['📅', 'Agenda e horários'], ['🧾', 'Orçamentos e pedidos'], ['💰', 'Caixa e financeiro'], ['📦', 'Estoque'], ['🧑‍🔧', 'Equipe e comissões'], ['🎯', 'Vendas e funil'], ['📊', 'Relatórios'], ['🌐', 'Site ou página de venda'], ['📣', 'Anúncios'], ['✍️', 'Textos que vendem'], ['🤖', 'Automação com IA']] },
   { k: 'Hoje usa', h: 'Como você controla isso hoje?', ops: [['📒', 'Caderno ou papel'], ['📊', 'Planilha'], ['💳', 'Outro sistema que eu pago'], ['💬', 'WhatsApp / de cabeça']] },
   { k: 'Pessoas', h: 'Quantas pessoas vão usar o sistema?', ops: [['🙋', 'Só eu'], ['👥', '2 a 5'], ['🏢', '6 a 20'], ['🏭', 'Mais de 20']] },
   { k: 'Quando', h: 'Quando você gostaria de começar?', ops: [['⚡', 'Agora / este mês'], ['📆', 'No próximo mês'], ['🔍', 'Só estou pesquisando']] }
